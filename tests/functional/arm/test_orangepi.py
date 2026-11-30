@@ -6,6 +6,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import shutil
+from unittest import skip
 
 from qemu_test import LinuxKernelTest, exec_command_and_wait_for_pattern
 from qemu_test import Asset, interrupt_interactive_console_until_pattern
@@ -15,7 +16,8 @@ from qemu_test.utils import image_pow2ceil_expand
 
 class OrangePiMachine(LinuxKernelTest):
 
-    ASSET_DEB = Asset(
+    # Keep this out of asset precaching while the dependent tests are skipped.
+    ARMBIAN_DEB = Asset(
         ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
          'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
          'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
@@ -47,13 +49,14 @@ class OrangePiMachine(LinuxKernelTest):
          'evbarm-earmv7hf/binary/gzimg/armv7.img.gz'),
         '20d3e07dc057e15c12452620e90ecab2047f0f7940d9cba8182ebc795927177f')
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_orangepi(self):
         self.set_machine('orangepi-pc')
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
                     'sun8i-h3-orangepi-pc.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
 
         self.vm.set_console()
         kernel_command_line = (self.KERNEL_COMMON_COMMAND_LINE +
@@ -66,13 +69,14 @@ class OrangePiMachine(LinuxKernelTest):
         console_pattern = 'Kernel command line: %s' % kernel_command_line
         self.wait_for_console_pattern(console_pattern)
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_orangepi_initrd(self):
         self.set_machine('orangepi-pc')
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
                     'sun8i-h3-orangepi-pc.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
         initrd_path = self.uncompress(self.ASSET_INITRD)
 
         self.vm.set_console()
@@ -96,14 +100,15 @@ class OrangePiMachine(LinuxKernelTest):
         # Wait for VM to shut down gracefully
         self.vm.wait()
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_orangepi_sd(self):
         self.set_machine('orangepi-pc')
         self.require_netdev('user')
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
                     'sun8i-h3-orangepi-pc.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
         rootfs_path = self.uncompress(self.ASSET_ROOTFS)
         image_pow2ceil_expand(rootfs_path)
 

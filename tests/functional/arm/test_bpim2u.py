@@ -5,6 +5,8 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from unittest import skip
+
 from qemu_test import LinuxKernelTest, exec_command_and_wait_for_pattern
 from qemu_test import Asset, interrupt_interactive_console_until_pattern
 from qemu_test import skipBigDataTest
@@ -13,7 +15,8 @@ from qemu_test.utils import image_pow2ceil_expand
 
 class BananaPiMachine(LinuxKernelTest):
 
-    ASSET_DEB = Asset(
+    # Keep this out of asset precaching while the dependent tests are skipped.
+    ARMBIAN_DEB = Asset(
         ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
          'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
          'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
@@ -35,13 +38,14 @@ class BananaPiMachine(LinuxKernelTest):
          'openwrt-22.03.3-sunxi-cortexa7-sinovoip_bananapi-m2-ultra-ext4-sdcard.img.gz'),
         '5b41b4e11423e562c6011640f9a7cd3bdd0a3d42b83430f7caa70a432e6cd82c')
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_bpim2u(self):
         self.set_machine('bpim2u')
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
                     'sun8i-r40-bananapi-m2-ultra.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
 
         self.vm.set_console()
         kernel_command_line = (self.KERNEL_COMMON_COMMAND_LINE +
@@ -54,13 +58,14 @@ class BananaPiMachine(LinuxKernelTest):
         console_pattern = 'Kernel command line: %s' % kernel_command_line
         self.wait_for_console_pattern(console_pattern)
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_bpim2u_initrd(self):
         self.set_machine('bpim2u')
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
                     'sun8i-r40-bananapi-m2-ultra.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
         initrd_path = self.uncompress(self.ASSET_INITRD)
 
         self.vm.set_console()
@@ -84,16 +89,17 @@ class BananaPiMachine(LinuxKernelTest):
         # Wait for VM to shut down gracefully
         self.vm.wait()
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_bpim2u_gmac(self):
         self.set_machine('bpim2u')
         self.require_netdev('user')
 
-        deb_path = self.ASSET_DEB.fetch()
+        deb_path = self.ARMBIAN_DEB.fetch()
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/'
                     'sun8i-r40-bananapi-m2-ultra.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
         rootfs_path = self.uncompress(self.ASSET_ROOTFS)
         image_pow2ceil_expand(rootfs_path)
 

@@ -4,6 +4,8 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from unittest import skip
+
 from qemu_test import Asset
 from replay_kernel import ReplayKernelBase
 
@@ -23,7 +25,8 @@ class ArmReplay(ReplayKernelBase):
         console_pattern = 'VFS: Cannot open root device'
         self.run_rr(kernel_path, kernel_command_line, console_pattern, shift=1)
 
-    ASSET_CUBIE_KERNEL = Asset(
+    # Keep this out of asset precaching while the dependent test is skipped.
+    ARMBIAN_CUBIE_KERNEL = Asset(
         ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
          'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
          'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
@@ -34,11 +37,12 @@ class ArmReplay(ReplayKernelBase):
          '2eb0a73b5d5a28df3170c546ddaaa9757e1e0848/rootfs/arm/rootfs-armv5.cpio.gz'),
         '334b8d256db67a3f2b3ad070aa08b5ade39624e0e7e35b02f4359a577bc8f39b')
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_cubieboard(self):
         self.set_machine('cubieboard')
-        kernel_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
+        kernel_path = self.archive_extract(self.ARMBIAN_CUBIE_KERNEL,
             member='boot/vmlinuz-6.6.44-current-sunxi')
-        dtb_path = self.archive_extract(self.ASSET_CUBIE_KERNEL,
+        dtb_path = self.archive_extract(self.ARMBIAN_CUBIE_KERNEL,
             member='usr/lib/linux-image-6.6.44-current-sunxi/sun4i-a10-cubieboard.dtb')
         initrd_path = self.uncompress(self.ASSET_CUBIE_INITRD)
 

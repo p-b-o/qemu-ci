@@ -4,6 +4,8 @@
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+from unittest import skip
+
 from qemu_test import LinuxKernelTest, Asset, exec_command_and_wait_for_pattern
 from qemu_test import interrupt_interactive_console_until_pattern
 from qemu_test import skipBigDataTest
@@ -12,7 +14,8 @@ from qemu_test.utils import image_pow2ceil_expand
 
 class CubieboardMachine(LinuxKernelTest):
 
-    ASSET_DEB = Asset(
+    # Keep this out of asset precaching while the dependent tests are skipped.
+    ARMBIAN_DEB = Asset(
         ('https://apt.armbian.com/pool/main/l/linux-6.6.44/'
          'linux-image-current-sunxi_24.8.2_armhf__6.6.44-'
          'S7213-D53de-P4ceb-C697eH5c21-HK01ba-V014b-B58e9-R448a.deb'),
@@ -35,13 +38,14 @@ class CubieboardMachine(LinuxKernelTest):
          'openwrt-22.03.2-sunxi-cortexa8-cubietech_a10-cubieboard-ext4-sdcard.img.gz'),
         '94b5ecbfbc0b3b56276e5146b899eafa2ac5dc2d08733d6705af9f144f39f554')
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_cubieboard_initrd(self):
         self.set_machine('cubieboard')
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
                     'sun4i-a10-cubieboard.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
         initrd_path = self.uncompress(self.ASSET_INITRD)
 
         self.vm.set_console()
@@ -66,13 +70,14 @@ class CubieboardMachine(LinuxKernelTest):
         # Wait for VM to shut down gracefully
         self.vm.wait()
 
+    @skip("Armbian 6.6.44 package is no longer available")
     def test_arm_cubieboard_sata(self):
         self.set_machine('cubieboard')
         kernel_path = self.archive_extract(
-            self.ASSET_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
+            self.ARMBIAN_DEB, member='boot/vmlinuz-6.6.44-current-sunxi')
         dtb_path = ('usr/lib/linux-image-6.6.44-current-sunxi/' +
                     'sun4i-a10-cubieboard.dtb')
-        dtb_path = self.archive_extract(self.ASSET_DEB, member=dtb_path)
+        dtb_path = self.archive_extract(self.ARMBIAN_DEB, member=dtb_path)
 
         rootfs_path = self.uncompress(self.ASSET_SATA_ROOTFS)
 
