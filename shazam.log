@@ -1,0 +1,45 @@
+Looking up 20261201222543.49402-1-mohamed.mediouni@linaro.org
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 12 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 14 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH v2 1/11] target/arm: ptw: implement enhanced guarded page bit
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-2-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 2/11] target/arm: cpu: handle 3-bit BTYPE
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-3-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 3/11] target/arm: translate-a64: query whether the page is an EGP
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-4-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 4/11] target/arm: translate-a64: implementing btype_destination_ok for BTIE
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-5-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 5/11] target/arm: translate-a64: determine BTI state ahead of time
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-6-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 6/11] target/arm: translate-a64: set btype on returns
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-7-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 7/11] target/arm: translate-a64: set BTYPE for b/bl
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-8-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 8/11] target/arm: translate-a64: set BTYPE on conditional branches
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-9-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 9/11] target/arm: translate-a64: set BTYPE for an always taken B.cond
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-10-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 10/11] target/arm: translate-a64: rework BTI for BR
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-11-mohamed.mediouni@linaro.org
+  [32m✓[0m [PATCH v2 11/11] target/arm: cpu64: add FAT architecture
+    + Link: https://lore.kernel.org/qemu-devel/20261201222543.49402-12-mohamed.mediouni@linaro.org
+  ---
+  [32m✓[0m Signed: DKIM/linaro.org
+---
+Total patches: 11
+---
+Applying: target/arm: ptw: implement enhanced guarded page bit
+Applying: target/arm: cpu: handle 3-bit BTYPE
+Patch failed at 0002 target/arm: cpu: handle 3-bit BTYPE
+error: patch failed: target/arm/tcg/translate-a64.c:170
+error: target/arm/tcg/translate-a64.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
