@@ -1,0 +1,46 @@
+Looking up 20261201000426.84449-1-mohamed@unpredictable.fr
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 13 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH RFC 1/11] target/arm: ptw: implement enhanced guarded page bit
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-2-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 2/11] target/arm: cpu: handle 3-bit BTYPE
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-3-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 3/11] target/arm: translate-a64: query whether the page is an EGP
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-4-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 4/11] target/arm: translate-a64: implementing btype_destination_ok for BTIE
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-5-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 5/11] target/arm: translate-a64: determine BTI state ahead of time
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-6-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 6/11] target/arm: translate-a64: set btype on returns
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-7-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 7/11] target/arm: translate-a64: set BTYPE for b/bl
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-8-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 8/11] target/arm: translate-a64: set BTYPE on conditional branches
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-9-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 9/11] target/arm: translate-a64: set BTYPE for an always taken B.cond
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-10-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 10/11] target/arm: translate-a64: rework BTI for BR
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-11-mohamed@unpredictable.fr
+  [32m✓[0m [PATCH RFC 11/11] target/arm: cpu64: add FAT architecture
+    + Link: https://lore.kernel.org/qemu-devel/20261201000426.84449-12-mohamed@unpredictable.fr
+  ---
+  [32m✓[0m Signed: DKIM/unpredictable.fr
+---
+Total patches: 11
+---
+Applying: target/arm: ptw: implement enhanced guarded page bit
+Applying: target/arm: cpu: handle 3-bit BTYPE
+Applying: target/arm: translate-a64: query whether the page is an EGP
+Patch failed at 0003 target/arm: translate-a64: query whether the page is an EGP
+error: patch failed: target/arm/tcg/translate-a64.c:11213
+error: target/arm/tcg/translate-a64.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
