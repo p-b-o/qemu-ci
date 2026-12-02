@@ -377,6 +377,28 @@ virgl_get_resource_info_modifiers(uint32_t resource_id,
     return 0;
 }
 
+static bool
+virgl_scanout_bounds_valid(const struct virtio_gpu_set_scanout *ss,
+                           const struct virgl_renderer_resource_info *info)
+{
+    return ss->r.width >= 16 && ss->r.height >= 16 &&
+           (uint64_t)ss->r.x + ss->r.width <= info->width &&
+           (uint64_t)ss->r.y + ss->r.height <= info->height;
+}
+
+static bool
+drm_format_is_4bpp(int drm_fourcc)
+{
+    switch (drm_fourcc) {
+    case GBM_FORMAT_ARGB8888:
+    case GBM_FORMAT_ABGR8888:
+    case GBM_FORMAT_XRGB8888:
+    case GBM_FORMAT_XBGR8888:
+        return true;
+    }
+    return false;
+}
+
 static void
 virgl_cmd_set_scanout(VuGpu *g,
                       struct virtio_gpu_ctrl_command *cmd)
@@ -407,6 +429,29 @@ virgl_cmd_set_scanout(VuGpu *g,
             return;
         }
 
+        if (!virgl_scanout_bounds_valid(&ss, &info)) {
+            g_critical("%s: illegal scanout %d bounds for resource %d,"
+                       " rect (%d,%d)+%d,%d vs %d %d\n",
+                       __func__, ss.scanout_id, ss.resource_id,
+                       ss.r.x, ss.r.y, ss.r.width, ss.r.height,
+                       info.width, info.height);
+            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+            return;
+        }
+        if (!drm_format_is_4bpp(info.drm_fourcc)) {
+            g_critical("%s: unsupported DRM format %.4s",
+                       __func__, (const char *)&info.drm_fourcc);
+            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+            return;
+        }
+        if (info.stride <= 0 ||
+            (uint64_t)info.stride < (uint64_t)info.width * 4) {
+            g_critical("%s: illegal stride %d for %u wide scanout\n",
+                       __func__, info.stride, info.width);
+            cmd->error = VIRTIO_GPU_RESP_ERR_INVALID_PARAMETER;
+            return;
+        }
+
         int fd = -1;
         if (virgl_renderer_get_fd_for_texture(info.tex_id, &fd) < 0) {
             g_critical("%s: failed to get fd for texture\n", __func__);
@@ -414,6 +459,7 @@ virgl_cmd_set_scanout(VuGpu *g,
             return;
         }
         assert(fd >= 0);
+
         VhostUserGpuMsg msg = {
             .payload.dmabuf_scanout.scanout_id = ss.scanout_id,
             .payload.dmabuf_scanout.x =  ss.r.x,
