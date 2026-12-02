@@ -396,7 +396,8 @@ static void timer_fire(CPUState *cpu, run_on_cpu_data data)
 }
 
 static bool timer_mod_ns_locked(QEMUTimerList *timer_list,
-                                QEMUTimer *ts, int64_t expire_time)
+                                QEMUTimer *ts, int64_t expire_time,
+                                bool restore)
 {
     QEMUTimer **pt, *t;
 
@@ -413,7 +414,7 @@ static bool timer_mod_ns_locked(QEMUTimerList *timer_list,
      *
      * Convert such timers to CPU work in order to avoid it.
      */
-    if (replay_mode != REPLAY_MODE_NONE &&
+    if (!restore && replay_mode != REPLAY_MODE_NONE &&
         timer_list->clock->type == QEMU_CLOCK_VIRTUAL &&
         !(ts->attributes & QEMU_TIMER_ATTR_EXTERNAL) &&
         expire_time <= qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL)) {
@@ -464,7 +465,22 @@ void timer_mod_ns(QEMUTimer *ts, int64_t expire_time)
 
     qemu_mutex_lock(&timer_list->active_timers_lock);
     timer_del_locked(timer_list, ts);
-    rearm = timer_mod_ns_locked(timer_list, ts, expire_time);
+    rearm = timer_mod_ns_locked(timer_list, ts, expire_time, false);
+    qemu_mutex_unlock(&timer_list->active_timers_lock);
+
+    if (rearm) {
+        timerlist_rearm(timer_list);
+    }
+}
+
+void timer_restore_ns(QEMUTimer *ts, int64_t expire_time)
+{
+    QEMUTimerList *timer_list = ts->timer_list;
+    bool rearm;
+
+    qemu_mutex_lock(&timer_list->active_timers_lock);
+    timer_del_locked(timer_list, ts);
+    rearm = timer_mod_ns_locked(timer_list, ts, expire_time, true);
     qemu_mutex_unlock(&timer_list->active_timers_lock);
 
     if (rearm) {
@@ -485,7 +501,7 @@ void timer_mod_anticipate_ns(QEMUTimer *ts, int64_t expire_time)
             if (ts->expire_time != -1) {
                 timer_del_locked(timer_list, ts);
             }
-            rearm = timer_mod_ns_locked(timer_list, ts, expire_time);
+            rearm = timer_mod_ns_locked(timer_list, ts, expire_time, false);
         } else {
             rearm = false;
         }

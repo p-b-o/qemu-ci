@@ -653,6 +653,21 @@ static inline void timer_free(QEMUTimer *ts)
 void timer_mod_ns(QEMUTimer *ts, int64_t expire_time);
 
 /**
+ * timer_restore_ns:
+ * @ts: the timer
+ * @expire_time: the expiry time in nanoseconds
+ *
+ * Re-arm a timer from saved state to expire at @expire_time.  Unlike
+ * timer_mod_ns(), a timer that has already expired stays in the timer
+ * list in record/replay mode, so that it fires at its recorded
+ * checkpoint.
+ *
+ * This function is thread-safe but the timer and its timer list must not be
+ * freed while this function is running.
+ */
+void timer_restore_ns(QEMUTimer *ts, int64_t expire_time);
+
+/**
  * timer_mod_anticipate_ns:
  * @ts: the timer
  * @expire_time: the expiry time in nanoseconds

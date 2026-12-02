@@ -199,7 +199,7 @@ void timer_get(QEMUFile *f, QEMUTimer *ts)
 
     expire_time = qemu_get_be64(f);
     if (expire_time != -1) {
-        timer_mod_ns(ts, expire_time);
+        timer_restore_ns(ts, expire_time);
     } else {
         timer_del(ts);
     }
