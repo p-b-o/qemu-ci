@@ -1,0 +1,29 @@
+Looking up 20261202092320.1026213-1-rdondi@axiado.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 3 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH 1/2] hw/i3c: Add Cadence I3C controller model
+    + Link: https://lore.kernel.org/qemu-devel/20261202092320.1026213-2-rdondi@axiado.com
+  [32m✓[0m [PATCH 2/2] hw/arm: Wire up the Cadence I3C controller in AX3000 and AX3005 SoCs
+    + Link: https://lore.kernel.org/qemu-devel/20261202092320.1026213-3-rdondi@axiado.com
+  ---
+  [32m✓[0m Signed: DKIM/axiado.com
+---
+Total patches: 2
+---
+Applying: hw/i3c: Add Cadence I3C controller model
+Applying: hw/arm: Wire up the Cadence I3C controller in AX3000 and AX3005 SoCs
+Patch failed at 0002 hw/arm: Wire up the Cadence I3C controller in AX3000 and AX3005 SoCs
+error: hw/arm/ax3005-soc.c: does not exist in index
+error: patch failed: include/hw/arm/ax3000-soc.h:52
+error: include/hw/arm/ax3000-soc.h: patch does not apply
+error: include/hw/arm/ax3005-soc.h: does not exist in index
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
