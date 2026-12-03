@@ -1684,6 +1684,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             switch ((inst >> 25) & 0b11) {
             case 0: return &op_fmadd_s;
             case 1: return &op_fmadd_d;
+            case 2: return &op_fmadd_h;
             case 3: return &op_fmadd_q;
             }
             break;
@@ -1691,6 +1692,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             switch ((inst >> 25) & 0b11) {
             case 0: return &op_fmsub_s;
             case 1: return &op_fmsub_d;
+            case 2: return &op_fmsub_h;
             case 3: return &op_fmsub_q;
             }
             break;
@@ -1698,6 +1700,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             switch ((inst >> 25) & 0b11) {
             case 0: return &op_fnmsub_s;
             case 1: return &op_fnmsub_d;
+            case 2: return &op_fnmsub_h;
             case 3: return &op_fnmsub_q;
             }
             break;
@@ -1705,6 +1708,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             switch ((inst >> 25) & 0b11) {
             case 0: return &op_fnmadd_s;
             case 1: return &op_fnmadd_d;
+            case 2: return &op_fnmadd_h;
             case 3: return &op_fnmadd_q;
             }
             break;
@@ -1712,15 +1716,19 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             switch ((inst >> 25) & 0b1111111) {
             case 0: return &op_fadd_s;
             case 1: return &op_fadd_d;
+            case 2: return &op_fadd_h;
             case 3: return &op_fadd_q;
             case 4: return &op_fsub_s;
             case 5: return &op_fsub_d;
+            case 6: return &op_fsub_h;
             case 7: return &op_fsub_q;
             case 8: return &op_fmul_s;
             case 9: return &op_fmul_d;
+            case 10: return &op_fmul_h;
             case 11: return &op_fmul_q;
             case 12: return &op_fdiv_s;
             case 13: return &op_fdiv_d;
+            case 14: return &op_fdiv_h;
             case 15: return &op_fdiv_q;
             case 16:
                 switch ((inst >> 12) & 0b111) {
@@ -1734,6 +1742,13 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
                 case 0: return &op_fsgnj_d;
                 case 1: return &op_fsgnjn_d;
                 case 2: return &op_fsgnjx_d;
+                }
+                break;
+            case 18:
+                switch ((inst >> 12) & 0b111) {
+                case 0: return &op_fsgnj_h;
+                case 1: return &op_fsgnjn_h;
+                case 2: return &op_fsgnjx_h;
                 }
                 break;
             case 19:
@@ -1761,6 +1776,8 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
                 break;
             case 22:
                 switch (((inst >> 12) & 0b111)) {
+                case 0: return &op_fmin_h;
+                case 1: return &op_fmax_h;
                 case 2: return &op_fminm_h;
                 case 3: return &op_fmaxm_h;
                 }
@@ -1776,6 +1793,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             case 32:
                 switch ((inst >> 20) & 0b11111) {
                 case 1: return &op_fcvt_s_d;
+                case 2: return &op_fcvt_s_h;
                 case 3: return &op_fcvt_s_q;
                 case 4: return &op_fround_s;
                 case 5: return &op_froundnx_s;
@@ -1785,6 +1803,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             case 33:
                 switch ((inst >> 20) & 0b11111) {
                 case 0: return &op_fcvt_d_s;
+                case 2: return &op_fcvt_d_h;
                 case 3: return &op_fcvt_d_q;
                 case 4: return &op_fround_d;
                 case 5: return &op_froundnx_d;
@@ -1792,6 +1811,8 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
                 break;
             case 34:
                 switch (((inst >> 20) & 0b11111)) {
+                case 0: return &op_fcvt_h_s;
+                case 1: return &op_fcvt_h_d;
                 case 4: return &op_fround_h;
                 case 5: return &op_froundnx_h;
                 case 8: return &op_fcvt_bf16_s;
@@ -1813,6 +1834,11 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
             case 45:
                 switch ((inst >> 20) & 0b11111) {
                 case 0: return &op_fsqrt_d;
+                }
+                break;
+            case 46:
+                if (((inst >> 20) & 0b11111) == 0) {
+                    return &op_fsqrt_h;
                 }
                 break;
             case 47:
@@ -1840,6 +1866,9 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
                 break;
             case 82:
                 switch (((inst >> 12) & 0b111)) {
+                case 0: return &op_fle_h;
+                case 1: return &op_flt_h;
+                case 2: return &op_feq_h;
                 case 4: return &op_fleq_h;
                 case 5: return &op_fltq_h;
                 }
@@ -1880,6 +1909,16 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
                 case 8: return &op_fcvtmod_w_d;
                 }
                 break;
+            case 98:
+                switch ((inst >> 20) & 0b11111) {
+                case 0: return &op_fcvt_w_h;
+                case 1: return &op_fcvt_wu_h;
+                case 2:
+                    return isa == rv32 ? NULL : &op_fcvt_l_h;
+                case 3:
+                    return isa == rv32 ? NULL : &op_fcvt_lu_h;
+                }
+                break;
             case 99:
                 switch ((inst >> 20) & 0b11111) {
                 case 0: return &op_fcvt_w_q;
@@ -1902,6 +1941,16 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
                 case 1: return &op_fcvt_d_wu;
                 case 2: return &op_fcvt_d_l;
                 case 3: return &op_fcvt_d_lu;
+                }
+                break;
+            case 106:
+                switch ((inst >> 20) & 0b11111) {
+                case 0: return &op_fcvt_h_w;
+                case 1: return &op_fcvt_h_wu;
+                case 2:
+                    return isa == rv32 ? NULL : &op_fcvt_h_l;
+                case 3:
+                    return isa == rv32 ? NULL : &op_fcvt_h_lu;
                 }
                 break;
             case 107:
@@ -1931,6 +1980,7 @@ static const rv_opcode_data *decode_inst_opcode(rv_decode *dec, rv_isa isa)
                 switch (((inst >> 17) & 0b11111000) |
                         ((inst >> 12) & 0b00000111)) {
                 case 0: return &op_fmv_x_h;
+                case 1: return &op_fclass_h;
                 }
                 break;
             case 115:
