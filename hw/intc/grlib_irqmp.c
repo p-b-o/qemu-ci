@@ -337,9 +337,9 @@ static const MemoryRegionOps grlib_irqmp_ops = {
     },
 };
 
-static void grlib_irqmp_reset(DeviceState *d)
+static void grlib_irqmp_hold_reset(Object *obj, ResetType type)
 {
-    IRQMP *irqmp = GRLIB_IRQMP(d);
+    IRQMP *irqmp = GRLIB_IRQMP(obj);
     assert(irqmp->state != NULL);
 
     memset(irqmp->state, 0, sizeof *irqmp->state);
@@ -383,9 +383,10 @@ static const Property grlib_irqmp_properties[] = {
 static void grlib_irqmp_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
     dc->realize = grlib_irqmp_realize;
-    device_class_set_legacy_reset(dc, grlib_irqmp_reset);
+    rc->phases.hold = grlib_irqmp_hold_reset;
     device_class_set_props(dc, grlib_irqmp_properties);
 }
 
