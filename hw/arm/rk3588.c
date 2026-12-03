@@ -19,6 +19,7 @@
 #include "hw/core/qdev-properties.h"
 #include "hw/core/sysbus.h"
 #include "hw/cpu/cluster.h"
+#include "hw/misc/rk3588-grf.h"
 #include "hw/misc/rk3588-scmci.h"
 #include "hw/misc/unimp.h"
 #include "hw/timer/rockchip-hptimer.h"
@@ -46,6 +47,9 @@ enum {
     RK3588_DEV_CRU,
     RK3588_DEV_OTP,
     RK3588_DEV_SFC,
+    RK3588_DEV_PMU0_GRF,
+    RK3588_DEV_PMU1_GRF,
+    RK3588_DEV_SYS_GRF,
     RK3588_DEV_UART1,
     RK3588_DEV_UART2,
     RK3588_DEV_UART3,
@@ -64,6 +68,9 @@ static const MemMapEntry rk3588_memmap[] = {
     [RK3588_DEV_CRU]        = { 0xfd7c0000, 0x0005c000 },
     [RK3588_DEV_OTP]        = { 0xfecc0000, 0x00000400 },
     [RK3588_DEV_SFC]        = { 0xfe2b0000, 0x00004000 },
+    [RK3588_DEV_PMU0_GRF]   = { 0xfd588000, 0x00001000 },
+    [RK3588_DEV_PMU1_GRF]   = { 0xfd58a000, 0x00001000 },
+    [RK3588_DEV_SYS_GRF]    = { 0xfd58c000, 0x00001000 },
     [RK3588_DEV_UART1]      = { 0xfeb40000, 0x00010000 },
     [RK3588_DEV_UART2]      = { 0xfeb50000, 0x00010000 },
     [RK3588_DEV_UART3]      = { 0xfeb60000, 0x00010000 },
@@ -306,6 +313,30 @@ static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
     return true;
 }
 
+static bool rk3588_soc_create_grf(RK3588SoCState *s, Error **errp)
+{
+    DeviceState *dev = qdev_new(TYPE_RK3588_GRF);
+    SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
+    static const unsigned regions[] = {
+        [RK3588_GRF_PMU0] = RK3588_DEV_PMU0_GRF,
+        [RK3588_GRF_PMU1] = RK3588_DEV_PMU1_GRF,
+        [RK3588_GRF_SYS] = RK3588_DEV_SYS_GRF,
+    };
+
+    object_property_add_child(OBJECT(s), "grf", OBJECT(dev));
+    object_unref(OBJECT(dev));
+    if (!sysbus_realize(sbd, errp)) {
+        return false;
+    }
+    for (unsigned bank = 0; bank < ARRAY_SIZE(regions); bank++) {
+        hwaddr base = rk3588_memmap[regions[bank]].base;
+
+        memory_region_add_subregion(s->memory, base,
+                                    sysbus_mmio_get_region(sbd, bank));
+    }
+    return true;
+}
+
 static void rk3588_soc_realize(DeviceState *dev, Error **errp)
 {
     RK3588SoCState *s = RK3588_SOC(dev);
@@ -348,6 +379,7 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
         !rk3588_soc_create_sfc(s, errp) ||
         !rk3588_soc_create_scmi(s, errp) ||
         !rk3588_soc_create_uart(s, errp) ||
+        !rk3588_soc_create_grf(s, errp) ||
         !rk3588_soc_create_hptimer(s, errp)) {
         return;
     }
