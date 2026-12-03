@@ -638,9 +638,9 @@ static void kvm_s390_flic_realize(DeviceState *dev, Error **errp)
                                             KVM_HAS_DEVICE_ATTR, &test_attr);
 }
 
-static void kvm_s390_flic_reset(DeviceState *dev)
+static void kvm_s390_flic_hold_reset(Object *obj, ResetType type)
 {
-    KVMS390FLICState *flic = KVM_S390_FLIC(dev);
+    KVMS390FLICState *flic = KVM_S390_FLIC(obj);
     S390FLICState *fs = S390_FLIC_COMMON(dev);
     struct kvm_device_attr attr = {
         .group = KVM_DEV_FLIC_CLEAR_IRQS,
@@ -675,13 +675,14 @@ static void kvm_s390_flic_reset(DeviceState *dev)
 static void kvm_s390_flic_class_init(ObjectClass *oc, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(oc);
+    ResettableClass *rc = RESETTABLE_CLASS(oc);
     S390FLICStateClass *fsc = S390_FLIC_COMMON_CLASS(oc);
     KVMS390FLICStateClass *kfsc = KVM_S390_FLIC_CLASS(oc);
 
     device_class_set_parent_realize(dc, kvm_s390_flic_realize,
                                     &kfsc->parent_realize);
     dc->vmsd = &kvm_s390_flic_vmstate;
-    device_class_set_legacy_reset(dc, kvm_s390_flic_reset);
+    rc->phases.hold = kvm_s390_flic_hold_reset;
     fsc->register_io_adapter = kvm_s390_register_io_adapter;
     fsc->io_adapter_map = kvm_s390_io_adapter_map;
     fsc->add_adapter_routes = kvm_s390_add_adapter_routes;
