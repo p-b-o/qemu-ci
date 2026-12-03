@@ -452,9 +452,9 @@ static void irq_handler(void *opaque, int irq, int level)
     xlnx_pmu_io_irq_update(s);
 }
 
-static void xlnx_pmu_io_intc_reset(DeviceState *dev)
+static void xlnx_pmu_io_intc_hold_reset(Object *obj, ResetType type)
 {
-    XlnxPMUIOIntc *s = XLNX_PMU_IO_INTC(dev);
+    XlnxPMUIOIntc *s = XLNX_PMU_IO_INTC(obj);
     unsigned int i;
 
     for (i = 0; i < ARRAY_SIZE(s->regs_info); ++i) {
@@ -534,8 +534,9 @@ static const VMStateDescription vmstate_xlnx_pmu_io_intc = {
 static void xlnx_pmu_io_intc_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
-    device_class_set_legacy_reset(dc, xlnx_pmu_io_intc_reset);
+    rc->phases.hold = xlnx_pmu_io_intc_hold_reset;
     dc->realize = xlnx_pmu_io_intc_realize;
     dc->vmsd = &vmstate_xlnx_pmu_io_intc;
     device_class_set_props(dc, xlnx_pmu_io_intc_properties);
