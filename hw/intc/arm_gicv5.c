@@ -389,7 +389,7 @@ typedef struct GetHPPIUserData {
 
 static void lpi_cache_get_hppi(gpointer key, gpointer value, gpointer user_data)
 {
-    uint64_t id = GPOINTER_TO_INT(key);
+    uint32_t id = GPOINTER_TO_INT(key);
     uint32_t l2_iste = GPOINTER_TO_INT(value);
     uint32_t prio, iaffid;
     GetHPPIUserData *ud = user_data;
@@ -1260,7 +1260,7 @@ static gboolean irs_clean_lpi_cache_entry(gpointer key, gpointer value,
     /* Drop this entry from the LPI cache, writing it back to guest memory. */
     CleanLPICacheUserData *ud = user_data;
     hwaddr l2_iste_addr;
-    uint64_t id = GPOINTER_TO_INT(key);
+    uint32_t id = GPOINTER_TO_INT(key);
     uint32_t l2_iste = GPOINTER_TO_INT(value);
 
     if (!get_l2_iste_addr(ud->cs, ud->cfg, id, &l2_iste_addr) ||
