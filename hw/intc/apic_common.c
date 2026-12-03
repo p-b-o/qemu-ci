@@ -230,9 +230,9 @@ void apic_designate_bsp(APICCommonState *s, bool bsp)
     }
 }
 
-static void apic_reset_common(DeviceState *dev)
+static void apic_hold_reset(Object *obj, ResetType type)
 {
-    APICCommonState *s = APIC_COMMON(dev);
+    APICCommonState *s = APIC_COMMON(obj);
     APICCommonClass *info = APIC_COMMON_GET_CLASS(s);
     uint32_t bsp;
 
@@ -451,8 +451,9 @@ static void apic_common_initfn(Object *obj)
 static void apic_common_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
-    device_class_set_legacy_reset(dc, apic_reset_common);
+    rc->phases.hold = apic_hold_reset;
     device_class_set_props(dc, apic_properties_common);
     dc->realize = apic_common_realize;
     dc->unrealize = apic_common_unrealize;
