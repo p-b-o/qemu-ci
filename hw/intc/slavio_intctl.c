@@ -373,9 +373,9 @@ static const VMStateDescription vmstate_intctl = {
     }
 };
 
-static void slavio_intctl_reset(DeviceState *d)
+static void slavio_intctl_hold_reset(Object *obj, ResetType type)
 {
-    SLAVIO_INTCTLState *s = SLAVIO_INTCTL(d);
+    SLAVIO_INTCTLState *s = SLAVIO_INTCTL(obj);
     int i;
 
     for (i = 0; i < MAX_CPUS; i++) {
@@ -444,9 +444,10 @@ static void slavio_intctl_init(Object *obj)
 static void slavio_intctl_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
     InterruptStatsProviderClass *ic = INTERRUPT_STATS_PROVIDER_CLASS(klass);
 
-    device_class_set_legacy_reset(dc, slavio_intctl_reset);
+    rc->phases.hold = slavio_intctl_hold_reset;
     dc->vmsd = &vmstate_intctl;
 #ifdef DEBUG_IRQ_COUNT
     ic->get_statistics = slavio_intctl_get_statistics;
