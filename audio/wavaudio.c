@@ -50,9 +50,13 @@ static size_t wav_write_out(HWVoiceOut *hw, void *buf, size_t len)
     int64_t bytes = audio_rate_get_bytes(&wav->rate, &hw->info, len);
     assert(bytes % hw->info.bytes_per_frame == 0);
 
-    if (bytes && fwrite(buf, bytes, 1, wav->f) != 1) {
-        error_report("wav: fwrite of %" PRId64 " bytes failed: %s",
-                     bytes, strerror(errno));
+    if (bytes) {
+        if (fwrite(buf, bytes, 1, wav->f) != 1) {
+            error_report("wav: fwrite of %" PRId64 " bytes failed: %s",
+                         bytes, strerror(errno));
+        } else if (fflush(wav->f) == EOF) {
+            error_report("wav: fflush failed: %s", strerror(errno));
+        }
     }
 
     wav->total_samples += bytes / hw->info.bytes_per_frame;
