@@ -54,9 +54,9 @@ static void m68k_set_irq(void *opaque, int irq, int level)
     m68k_set_irq_level(cpu, 0, 0);
 }
 
-static void m68k_irqc_reset(DeviceState *d)
+static void m68k_irqc_hold_reset(Object *obj, ResetType type)
 {
-    M68KIRQCState *s = M68K_IRQC(d);
+    M68KIRQCState *s = M68K_IRQC(obj);
     int i;
 
     s->ipr = 0;
@@ -93,12 +93,13 @@ static const Property m68k_irqc_properties[] = {
 static void m68k_irqc_class_init(ObjectClass *oc, const void *data)
  {
     DeviceClass *dc = DEVICE_CLASS(oc);
+    ResettableClass *rc = RESETTABLE_CLASS(oc);
     NMIClass *nc = NMI_CLASS(oc);
     InterruptStatsProviderClass *ic = INTERRUPT_STATS_PROVIDER_CLASS(oc);
 
     device_class_set_props(dc, m68k_irqc_properties);
     nc->raise_nmi = m68k_nmi;
-    device_class_set_legacy_reset(dc, m68k_irqc_reset);
+    rc->phases.hold = m68k_irqc_hold_reset;
     dc->vmsd = &vmstate_m68k_irqc;
     ic->get_statistics = m68k_irqc_get_statistics;
     ic->print_info = m68k_irqc_print_info;
