@@ -2125,12 +2125,123 @@ GEN_OPIVX_WIDEN_TRANS(vwmulu_vx, opivx_widen_check)
 GEN_OPIVX_WIDEN_TRANS(vwmulsu_vx, opivx_widen_check)
 
 /* Vector Single-Width Integer Multiply-Add Instructions */
-GEN_OPIVV_TRANS(vmacc_vv, opivv_check)
-GEN_OPIVV_TRANS(vnmsac_vv, opivv_check)
 GEN_OPIVX_TRANS(vmacc_vx, opivx_check)
 GEN_OPIVX_TRANS(vnmsac_vx, opivx_check)
 GEN_OPIVX_TRANS(vmadd_vx, opivx_check)
 GEN_OPIVX_TRANS(vnmsub_vx, opivx_check)
+
+static void gen_vmacc_vec(unsigned vece, TCGv_vec d, TCGv_vec a, TCGv_vec b)
+{
+    tcg_gen_mul_vec(vece, a, a, b);
+    tcg_gen_add_vec(vece, d, d, a);
+}
+
+static void gen_vmacc_i32(TCGv_i32 d, TCGv_i32 a, TCGv_i32 b)
+{
+    tcg_gen_mul_i32(a, a, b);
+    tcg_gen_add_i32(d, d, a);
+}
+
+static void gen_vmacc_i64(TCGv_i64 d, TCGv_i64 a, TCGv_i64 b)
+{
+    tcg_gen_mul_i64(a, a, b);
+    tcg_gen_add_i64(d, d, a);
+}
+
+static void gen_vnmsac_vec(unsigned vece, TCGv_vec d, TCGv_vec a, TCGv_vec b)
+{
+    tcg_gen_mul_vec(vece, a, a, b);
+    tcg_gen_sub_vec(vece, d, d, a);
+}
+
+static void gen_vnmsac_i32(TCGv_i32 d, TCGv_i32 a, TCGv_i32 b)
+{
+    tcg_gen_mul_i32(a, a, b);
+    tcg_gen_sub_i32(d, d, a);
+}
+
+static void gen_vnmsac_i64(TCGv_i64 d, TCGv_i64 a, TCGv_i64 b)
+{
+    tcg_gen_mul_i64(a, a, b);
+    tcg_gen_sub_i64(d, d, a);
+}
+
+static void tcg_gen_gvec_vmacc_vv(unsigned vece, uint32_t dofs,
+                                  uint32_t aofs, uint32_t bofs,
+                                  uint32_t oprsz, uint32_t maxsz)
+{
+    static const TCGOpcode vecop_list[] = {
+        INDEX_op_mul_vec, INDEX_op_add_vec, 0
+    };
+    static const GVecGen3 vmacc_op[4] = {
+        { .fniv = gen_vmacc_vec,
+          .fno = gen_helper_vec_vmacc8,
+          .load_dest = true,
+          .opt_opc = vecop_list,
+          .vece = MO_8 },
+        { .fniv = gen_vmacc_vec,
+          .fno = gen_helper_vec_vmacc16,
+          .load_dest = true,
+          .opt_opc = vecop_list,
+          .vece = MO_16 },
+        { .fni4 = gen_vmacc_i32,
+          .fniv = gen_vmacc_vec,
+          .fno = gen_helper_vec_vmacc32,
+          .load_dest = true,
+          .opt_opc = vecop_list,
+          .vece = MO_32 },
+        { .fni8 = gen_vmacc_i64,
+          .fniv = gen_vmacc_vec,
+          .fno = gen_helper_vec_vmacc64,
+          .load_dest = true,
+          .prefer_i64 = true,
+          .opt_opc = vecop_list,
+          .vece = MO_64 },
+    };
+
+    tcg_debug_assert(vece <= MO_64);
+    tcg_gen_gvec_3(dofs, aofs, bofs, oprsz, maxsz, &vmacc_op[vece]);
+}
+
+static void tcg_gen_gvec_vnmsac_vv(unsigned vece, uint32_t dofs,
+                                   uint32_t aofs, uint32_t bofs,
+                                   uint32_t oprsz, uint32_t maxsz)
+{
+    static const TCGOpcode vecop_list[] = {
+        INDEX_op_mul_vec, INDEX_op_sub_vec, 0
+    };
+    static const GVecGen3 vnmsac_op[4] = {
+        { .fniv = gen_vnmsac_vec,
+          .fno = gen_helper_vec_vnmsac8,
+          .load_dest = true,
+          .opt_opc = vecop_list,
+          .vece = MO_8 },
+        { .fniv = gen_vnmsac_vec,
+          .fno = gen_helper_vec_vnmsac16,
+          .load_dest = true,
+          .opt_opc = vecop_list,
+          .vece = MO_16 },
+        { .fni4 = gen_vnmsac_i32,
+          .fniv = gen_vnmsac_vec,
+          .fno = gen_helper_vec_vnmsac32,
+          .load_dest = true,
+          .opt_opc = vecop_list,
+          .vece = MO_32 },
+        { .fni8 = gen_vnmsac_i64,
+          .fniv = gen_vnmsac_vec,
+          .fno = gen_helper_vec_vnmsac64,
+          .load_dest = true,
+          .prefer_i64 = true,
+          .opt_opc = vecop_list,
+          .vece = MO_64 },
+    };
+
+    tcg_debug_assert(vece <= MO_64);
+    tcg_gen_gvec_3(dofs, aofs, bofs, oprsz, maxsz, &vnmsac_op[vece]);
+}
+
+GEN_OPIVV_GVEC_TRANS(vmacc_vv, vmacc_vv)
+GEN_OPIVV_GVEC_TRANS(vnmsac_vv, vnmsac_vv)
 
 static void gen_vmadd_vec(unsigned vece, TCGv_vec d, TCGv_vec a, TCGv_vec b)
 {

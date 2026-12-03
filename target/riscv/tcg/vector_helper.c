@@ -2062,6 +2062,16 @@ GEN_VEXT_VV(vnmsub_vv_h, 2)
 GEN_VEXT_VV(vnmsub_vv_w, 4)
 GEN_VEXT_VV(vnmsub_vv_d, 8)
 
+GEN_VEC_OPIVV3(vec_vmacc8, uint8_t, uint32_t, DO_MACC)
+GEN_VEC_OPIVV3(vec_vmacc16, uint16_t, uint32_t, DO_MACC)
+GEN_VEC_OPIVV3(vec_vmacc32, uint32_t, uint32_t, DO_MACC)
+GEN_VEC_OPIVV3(vec_vmacc64, uint64_t, uint64_t, DO_MACC)
+
+GEN_VEC_OPIVV3(vec_vnmsac8, uint8_t, uint32_t, DO_NMSAC)
+GEN_VEC_OPIVV3(vec_vnmsac16, uint16_t, uint32_t, DO_NMSAC)
+GEN_VEC_OPIVV3(vec_vnmsac32, uint32_t, uint32_t, DO_NMSAC)
+GEN_VEC_OPIVV3(vec_vnmsac64, uint64_t, uint64_t, DO_NMSAC)
+
 GEN_VEC_OPIVV3(vec_vmadd8, uint8_t, uint32_t, DO_MADD)
 GEN_VEC_OPIVV3(vec_vmadd16, uint16_t, uint32_t, DO_MADD)
 GEN_VEC_OPIVV3(vec_vmadd32, uint32_t, uint32_t, DO_MADD)
