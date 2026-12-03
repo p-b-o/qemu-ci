@@ -226,9 +226,9 @@ static const MemoryRegionOps pl190_ops = {
     .endianness = DEVICE_NATIVE_ENDIAN,
 };
 
-static void pl190_reset(DeviceState *d)
+static void pl190_hold_reset(Object *obj, ResetType type)
 {
-    PL190State *s = PL190(d);
+    PL190State *s = PL190(obj);
     int i;
 
     for (i = 0; i < 16; i++) {
@@ -276,8 +276,9 @@ static const VMStateDescription vmstate_pl190 = {
 static void pl190_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
-    device_class_set_legacy_reset(dc, pl190_reset);
+    rc->phases.hold = pl190_hold_reset;
     dc->vmsd = &vmstate_pl190;
 }
 
