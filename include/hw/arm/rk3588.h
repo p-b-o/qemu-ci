@@ -42,6 +42,8 @@ typedef enum RK3588CpuClusterId {
 
 #define RK3588_SRAM_BASE             0xff000000
 #define RK3588_HPTIMER_BASE          0xfd8c8000
+#define RK3588_PMU1GRF_OS_REG2       0xfd58a208
+#define RK3588_PMU1GRF_DDR_REGS      4
 
 struct RK3588SoCState {
     /*< private >*/
@@ -55,7 +57,6 @@ struct RK3588SoCState {
     DeviceState *cru;
     DeviceState *otp;
     DeviceState *sfc;
-    DeviceState *scmi;
     MemoryRegion *memory;
     MemoryRegion sram;
     DeviceState *hptimer;
