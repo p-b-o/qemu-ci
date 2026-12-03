@@ -270,9 +270,9 @@ static const MemoryRegionOps sifive_plic_ops = {
     }
 };
 
-static void sifive_plic_reset(DeviceState *dev)
+static void sifive_plic_hold_reset(Object *obj, ResetType type)
 {
-    SiFivePLICState *s = SIFIVE_PLIC(dev);
+    SiFivePLICState *s = SIFIVE_PLIC(obj);
     int i;
 
     memset(s->source_priority, 0, sizeof(uint32_t) * s->num_sources);
@@ -449,8 +449,9 @@ static const Property sifive_plic_properties[] = {
 static void sifive_plic_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
-    device_class_set_legacy_reset(dc, sifive_plic_reset);
+    rc->phases.hold = sifive_plic_hold_reset;
     device_class_set_props(dc, sifive_plic_properties);
     dc->realize = sifive_plic_realize;
     dc->vmsd = &vmstate_sifive_plic;
