@@ -2650,10 +2650,10 @@ static const Property props_nvic[] = {
     DEFINE_PROP_UINT8("num-prio-bits", NVICState, num_prio_bits, 0),
 };
 
-static void armv7m_nvic_reset(DeviceState *dev)
+static void armv7m_nvic_hold_reset(Object *obj, ResetType type)
 {
     int resetprio;
-    NVICState *s = NVIC(dev);
+    NVICState *s = NVIC(obj);
 
     memset(s->vectors, 0, sizeof(s->vectors));
     memset(s->sec_vectors, 0, sizeof(s->sec_vectors));
@@ -2809,10 +2809,11 @@ static void armv7m_nvic_instance_init(Object *obj)
 static void armv7m_nvic_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
     dc->vmsd  = &vmstate_nvic;
     device_class_set_props(dc, props_nvic);
-    device_class_set_legacy_reset(dc, armv7m_nvic_reset);
+    rc->phases.hold = armv7m_nvic_hold_reset;
     dc->realize = armv7m_nvic_realize;
 }
 
