@@ -1,0 +1,26 @@
+Looking up 20261203072251.54207-1-philmd@oss.qualcomm.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 3 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH v2 1/2] configure: Prefer cc over gcc when no compiler is set
+    + Link: https://lore.kernel.org/qemu-devel/20261203072251.54207-2-philmd@oss.qualcomm.com
+  [32m✓[0m [PATCH v2 2/2] configure: Do not link Makefile in an in-tree build
+    + Link: https://lore.kernel.org/qemu-devel/20261203072251.54207-3-philmd@oss.qualcomm.com
+  ---
+  [32m✓[0m Signed: DKIM/oss.qualcomm.com
+---
+Total patches: 2
+---
+Applying: configure: Prefer cc over gcc when no compiler is set
+Patch failed at 0001 configure: Prefer cc over gcc when no compiler is set
+error: patch failed: configure:171
+error: configure: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
