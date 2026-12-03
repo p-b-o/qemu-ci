@@ -20,6 +20,7 @@
 #include "hw/core/sysbus.h"
 #include "hw/cpu/cluster.h"
 #include "hw/misc/rk3588-grf.h"
+#include "hw/misc/rk3588-pmu.h"
 #include "hw/misc/rk3588-scmci.h"
 #include "hw/misc/unimp.h"
 #include "hw/timer/rockchip-hptimer.h"
@@ -87,6 +88,10 @@ static const MemMapEntry rk3588_memmap[] = {
 
 /* Peripheral windows from RK3588 TRM v1.0, Table 1-1. */
 static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
+    RK3588_UNIMPLEMENTED("pmu1-sgrf", 0xfd582000, 8 * KiB),
+    RK3588_UNIMPLEMENTED("bus-sgrf", 0xfd586000, 4 * KiB),
+    RK3588_UNIMPLEMENTED("firewall-dsu", 0xfe010000, 64 * KiB),
+    RK3588_UNIMPLEMENTED("timer-s1", 0xfed30000, 64 * KiB),
     RK3588_UNIMPLEMENTED("firewall-ddr", 0xfe030000, 32 * KiB),
     RK3588_UNIMPLEMENTED("firewall-sysmem", 0xfe038000, 32 * KiB),
     RK3588_UNIMPLEMENTED("usb3-2", 0xfcd00000, 4 * MiB),
@@ -337,6 +342,36 @@ static bool rk3588_soc_create_grf(RK3588SoCState *s, Error **errp)
     return true;
 }
 
+static bool rk3588_soc_create_pmu(RK3588SoCState *s, Error **errp)
+{
+    DeviceState *dev = qdev_new(TYPE_RK3588_PMU);
+    SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
+    static const hwaddr bases[] = {
+        [RK3588_PMU_REGS] = 0xfd8d0000,
+        [RK3588_PMU0_SGRF] = 0xfd580000,
+        [RK3588_DSU_SGRF] = 0xfd587000,
+        [RK3588_PMU_SRAM] = 0xff100000,
+        [RK3588_BOOT_REMAP] = 0xffff0000,
+    };
+
+    object_property_add_child(OBJECT(s), "pmu", OBJECT(dev));
+    object_unref(OBJECT(dev));
+    for (unsigned i = 0; i < RK3588_NUM_CPUS; i++) {
+        g_autofree char *name = g_strdup_printf("cpu%u", i);
+
+        object_property_set_link(OBJECT(dev), name, OBJECT(&s->cpu[i]),
+                                 &error_abort);
+    }
+    if (!sysbus_realize(sbd, errp)) {
+        return false;
+    }
+    for (unsigned i = 0; i < ARRAY_SIZE(bases); i++) {
+        memory_region_add_subregion(s->memory, bases[i],
+                                    sysbus_mmio_get_region(sbd, i));
+    }
+    return true;
+}
+
 static void rk3588_soc_realize(DeviceState *dev, Error **errp)
 {
     RK3588SoCState *s = RK3588_SOC(dev);
@@ -391,6 +426,9 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
         return;
     }
     memory_region_add_subregion(s->memory, RK3588_SRAM_BASE, &s->sram);
+    if (!rk3588_soc_create_pmu(s, errp)) {
+        return;
+    }
 }
 
 static void rk3588_soc_instance_init(Object *obj)

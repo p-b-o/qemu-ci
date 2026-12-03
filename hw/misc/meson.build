@@ -188,3 +188,4 @@ system_ss.add(when: 'CONFIG_RK3588', if_true: files(
   'rk3588-grf.c',
   'rockchip_cru.c',
   'rockchip_otp.c'))
+specific_ss.add(when: 'CONFIG_RK3588', if_true: files('rk3588-pmu.c'))
