@@ -488,10 +488,16 @@ static const Property ioapic_properties[] = {
     DEFINE_PROP_UINT8("version", IOAPICCommonState, version, IOAPIC_VER_DEF),
 };
 
+static void ioapic_hold_reset(Object *obj, ResetType type)
+{
+    ioapic_reset_common(DEVICE(obj));
+}
+
 static void ioapic_class_init(ObjectClass *klass, const void *data)
 {
     IOAPICCommonClass *k = IOAPIC_COMMON_CLASS(klass);
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
     k->realize = ioapic_realize;
     k->unrealize = ioapic_unrealize;
@@ -500,7 +506,7 @@ static void ioapic_class_init(ObjectClass *klass, const void *data)
      * migration, otherwise first 24 gsi routes will be invalid.
      */
     k->post_load = ioapic_update_kvm_routes;
-    device_class_set_legacy_reset(dc, ioapic_reset_common);
+    rc->phases.hold = ioapic_hold_reset;
     device_class_set_props(dc, ioapic_properties);
 }
 
