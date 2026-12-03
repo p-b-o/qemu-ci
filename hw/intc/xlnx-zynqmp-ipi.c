@@ -260,9 +260,9 @@ static const RegisterAccessInfo xlnx_zynqmp_ipi_regs_info[] = {
     }
 };
 
-static void xlnx_zynqmp_ipi_reset(DeviceState *dev)
+static void xlnx_zynqmp_ipi_hold_reset(Object *obj, ResetType type)
 {
-    XlnxZynqMPIPI *s = XLNX_ZYNQMP_IPI(dev);
+    XlnxZynqMPIPI *s = XLNX_ZYNQMP_IPI(obj);
     int i;
 
     for (i = 0; i < ARRAY_SIZE(s->regs_info); ++i) {
@@ -358,8 +358,9 @@ static const VMStateDescription vmstate_zynqmp_pmu_ipi = {
 static void xlnx_zynqmp_ipi_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
-    device_class_set_legacy_reset(dc, xlnx_zynqmp_ipi_reset);
+    rc->phases.hold = xlnx_zynqmp_ipi_hold_reset;
     dc->realize = xlnx_zynqmp_ipi_realize;
     dc->vmsd = &vmstate_zynqmp_pmu_ipi;
 }
