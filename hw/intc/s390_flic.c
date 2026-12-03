@@ -337,9 +337,9 @@ bool qemu_s390_flic_has_any(QEMUS390FLICState *flic)
     return !!flic->pending;
 }
 
-static void qemu_s390_flic_reset(DeviceState *dev)
+static void qemu_s390_flic_hold_reset(Object *obj, ResetType type)
 {
-    QEMUS390FLICState *flic = QEMU_S390_FLIC(dev);
+    QEMUS390FLICState *flic = QEMU_S390_FLIC(obj);
     QEMUS390FlicIO *cur, *next;
     int isc;
 
@@ -456,10 +456,11 @@ static const Property qemu_s390_flic_properties[] = {
 static void qemu_s390_flic_class_init(ObjectClass *oc, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(oc);
+    ResettableClass *rc = RESETTABLE_CLASS(oc);
     S390FLICStateClass *fsc = S390_FLIC_COMMON_CLASS(oc);
 
     device_class_set_props(dc, qemu_s390_flic_properties);
-    device_class_set_legacy_reset(dc, qemu_s390_flic_reset);
+    rc->phases.hold = qemu_s390_flic_hold_reset;
     dc->vmsd = &qemu_s390_flic_vmstate;
     fsc->register_io_adapter = qemu_s390_register_io_adapter;
     fsc->io_adapter_map = qemu_s390_io_adapter_map;
