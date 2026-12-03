@@ -2012,6 +2012,19 @@ static void do_##NAME(void *vd, void *vs1, void *vs2, int i)       \
     *((TD *)vd + HD(i)) = OP(s2, s1, d);                           \
 }
 
+#define GEN_VEC_OPIVV3(NAME, ETYPE, ATYPE, OP)                               \
+void HELPER(NAME)(void *d, void *a, void *b, uint32_t desc)                  \
+{                                                                            \
+    intptr_t oprsz = simd_oprsz(desc);                                       \
+    intptr_t i;                                                              \
+                                                                             \
+    for (i = 0; i < oprsz; i += sizeof(ETYPE)) {                             \
+        *(ETYPE *)(d + i) = OP((ATYPE)(*(ETYPE *)(a + i)),                   \
+                               (ATYPE)(*(ETYPE *)(b + i)),                   \
+                               (ATYPE)(*(ETYPE *)(d + i)));                  \
+    }                                                                        \
+}
+
 #define DO_MACC(N, M, D) (M * N + D)
 #define DO_NMSAC(N, M, D) (-(M * N) + D)
 #define DO_MADD(N, M, D) (M * D + N)
