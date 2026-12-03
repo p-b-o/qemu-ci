@@ -277,6 +277,13 @@ static void armv7m_instance_init(Object *obj)
     s->cpuclk = qdev_init_clock_in(DEVICE(obj), "cpuclk", NULL, NULL, 0);
 }
 
+static void armv7m_reset(void *opaque)
+{
+    ARMCPU *cpu = opaque;
+
+    cpu_reset(CPU(cpu));
+}
+
 static void armv7m_realize(DeviceState *dev, Error **errp)
 {
     ARMv7MState *s = ARMV7M(dev);
@@ -548,6 +555,16 @@ static void armv7m_realize(DeviceState *dev, Error **errp)
             object_unparent(OBJECT(&s->bitband[i]));
         }
     }
+
+    /*
+     * CPU objects (unlike devices) are not automatically reset on system
+     * reset, so register a per-ARMv7MState reset handler for this CPU here.
+     * Doing this per ARMv7MState ensures secondary M-profile cores (e.g.
+     * SSE-200) and boards that instantiate TYPE_ARMV7M without calling
+     * armv7m_load_kernel() are all reset without touching unrelated CPUs
+     * on heterogeneous machines.
+     */
+    qemu_register_reset(armv7m_reset, s->cpu);
 }
 
 static const Property armv7m_properties[] = {
@@ -594,13 +611,6 @@ static const TypeInfo armv7m_info = {
     .class_init = armv7m_class_init,
 };
 
-static void armv7m_reset(void *opaque)
-{
-    ARMCPU *cpu = opaque;
-
-    cpu_reset(CPU(cpu));
-}
-
 void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
                         hwaddr mem_base, int mem_size)
 {
@@ -630,16 +640,6 @@ void armv7m_load_kernel(ARMCPU *cpu, const char *kernel_filename,
             exit(1);
         }
     }
-
-    /* CPU objects (unlike devices) are not automatically reset on system
-     * reset, so we must always register a handler to do so. Unlike
-     * A-profile CPUs, we don't need to do anything special in the
-     * handler to arrange that it starts correctly.
-     * This is arguably the wrong place to do this, but it matches the
-     * way A-profile does it. Note that this means that every M profile
-     * board must call this function!
-     */
-    qemu_register_reset(armv7m_reset, cpu);
 }
 
 static const Property bitband_properties[] = {
