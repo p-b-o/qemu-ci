@@ -133,9 +133,9 @@ static const MemoryRegionOps goldfish_pic_ops = {
     .impl.max_access_size = 4,
 };
 
-static void goldfish_pic_reset(DeviceState *dev)
+static void goldfish_pic_hold_reset(Object *obj, ResetType type)
 {
-    GoldfishPICState *s = GOLDFISH_PIC(dev);
+    GoldfishPICState *s = GOLDFISH_PIC(obj);
     int i;
 
     trace_goldfish_pic_reset(s, s->idx);
@@ -188,9 +188,10 @@ static const Property goldfish_pic_properties[] = {
 static void goldfish_pic_class_init(ObjectClass *oc, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(oc);
+    ResettableClass *rc = RESETTABLE_CLASS(oc);
     InterruptStatsProviderClass *ic = INTERRUPT_STATS_PROVIDER_CLASS(oc);
 
-    device_class_set_legacy_reset(dc, goldfish_pic_reset);
+    rc->phases.hold = goldfish_pic_hold_reset;
     dc->realize = goldfish_pic_realize;
     dc->vmsd = &vmstate_goldfish_pic;
     ic->get_statistics = goldfish_pic_get_statistics;
