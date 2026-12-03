@@ -231,9 +231,9 @@ static void i8259_init_reset(I8259CommonState *cs)
     i8259_update_irq(cs);
 }
 
-static void i8259_reset(DeviceState *dev)
+static void i8259_hold_reset(Object *obj, ResetType type)
 {
-    I8259CommonState *cs = I8259_COMMON(dev);
+    I8259CommonState *cs = I8259_COMMON(obj);
 
     cs->elcr = 0;
     cs->ltim = 0;
@@ -444,9 +444,10 @@ static void i8259_class_init(ObjectClass *klass, const void *data)
 {
     I8259Class *k = I8259_CLASS(klass);
     DeviceClass *dc = DEVICE_CLASS(klass);
+    ResettableClass *rc = RESETTABLE_CLASS(klass);
 
     device_class_set_parent_realize(dc, i8259_realize, &k->parent_realize);
-    device_class_set_legacy_reset(dc, i8259_reset);
+    rc->phases.hold = i8259_hold_reset;
 }
 
 
