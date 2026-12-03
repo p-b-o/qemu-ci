@@ -50,6 +50,16 @@ int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
                    uint32_t target_el, bool target_aa64);
 
 /*
+ * arm_set_cpu_on_with_endian:
+ * Same as arm_set_cpu_on(), but explicitly overrides the target EL's
+ * data endianness (SCTLR_ELx.EE in AArch64, CPSR.E in AArch32) per PSCI
+ * CPU_ON rules.
+ */
+int arm_set_cpu_on_with_endian(uint64_t cpuid, uint64_t entry,
+                               uint64_t context_id, uint32_t target_el,
+                               bool target_aa64, bool target_big_endian);
+
+/*
  * arm_set_cpu_off:
  * @cpuid: the id of the CPU we want to stop/shut down.
  *

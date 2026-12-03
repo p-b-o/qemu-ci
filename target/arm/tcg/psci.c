@@ -147,12 +147,14 @@ void arm_handle_psci_call(ARMCPU *cpu)
          */
         int target_el = arm_feature(env, ARM_FEATURE_EL2) ? 2 : 1;
         bool target_aarch64 = arm_el_is_aa64(env, target_el);
+        bool target_big_endian = arm_cpu_data_is_big_endian(env);
 
         mpidr = param[1];
         entry = param[2];
         context_id = param[3];
-        ret = arm_set_cpu_on(mpidr, entry, context_id,
-                             target_el, target_aarch64);
+        ret = arm_set_cpu_on_with_endian(mpidr, entry, context_id,
+                                         target_el, target_aarch64,
+                                         target_big_endian);
         break;
     }
     case QEMU_PSCI_0_1_FN_CPU_OFF:

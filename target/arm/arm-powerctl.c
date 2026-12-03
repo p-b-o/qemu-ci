@@ -43,6 +43,8 @@ struct CpuOnInfo {
     uint64_t context_id;
     uint32_t target_el;
     bool target_aa64;
+    bool override_endian;
+    bool target_big_endian;
 };
 
 void arm_set_cpu_power_state(ARMCPU *cpu, ARMPSCIState state)
@@ -73,6 +75,20 @@ static void arm_set_cpu_on_async_work(CPUState *target_cpu_state,
         target_cpu->env.regs[0] = info->context_id;
     }
 
+    if (info->override_endian) {
+        if (info->target_aa64) {
+            if (info->target_big_endian) {
+                target_cpu->env.cp15.sctlr_el[info->target_el] |= SCTLR_EE;
+            } else {
+                target_cpu->env.cp15.sctlr_el[info->target_el] &= ~SCTLR_EE;
+            }
+        } else {
+            cpsr_write(&target_cpu->env,
+                       info->target_big_endian ? CPSR_E : 0,
+                       CPSR_E, CPSRWriteRaw);
+        }
+    }
+
     if (tcg_enabled()) {
         /* CP15 update requires rebuilding hflags */
         arm_rebuild_hflags(&target_cpu->env);
@@ -88,8 +104,10 @@ static void arm_set_cpu_on_async_work(CPUState *target_cpu_state,
     arm_set_cpu_power_state(target_cpu, PSCI_ON);
 }
 
-int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
-                   uint32_t target_el, bool target_aa64)
+static int arm_set_cpu_on_common(uint64_t cpuid, uint64_t entry,
+                                 uint64_t context_id, uint32_t target_el,
+                                 bool target_aa64, bool override_endian,
+                                 bool target_big_endian)
 {
     CPUState *target_cpu_state;
     ARMCPU *target_cpu;
@@ -174,12 +192,29 @@ int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
     info->context_id = context_id;
     info->target_el = target_el;
     info->target_aa64 = target_aa64;
+    info->override_endian = override_endian;
+    info->target_big_endian = target_big_endian;
 
     async_run_on_cpu(target_cpu_state, arm_set_cpu_on_async_work,
                      RUN_ON_CPU_HOST_PTR(info));
 
     /* We are good to go */
     return QEMU_ARM_POWERCTL_RET_SUCCESS;
+}
+
+int arm_set_cpu_on_with_endian(uint64_t cpuid, uint64_t entry,
+                               uint64_t context_id, uint32_t target_el,
+                               bool target_aa64, bool target_big_endian)
+{
+    return arm_set_cpu_on_common(cpuid, entry, context_id, target_el,
+                                 target_aa64, true, target_big_endian);
+}
+
+int arm_set_cpu_on(uint64_t cpuid, uint64_t entry, uint64_t context_id,
+                   uint32_t target_el, bool target_aa64)
+{
+    return arm_set_cpu_on_common(cpuid, entry, context_id, target_el,
+                                 target_aa64, false, false);
 }
 
 static void arm_set_cpu_on_and_reset_async_work(CPUState *target_cpu_state,
