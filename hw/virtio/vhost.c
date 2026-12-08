@@ -563,7 +563,8 @@ static int vhost_vrings_map(struct vhost_dev *dev,
     vq->used_phys = virtio_queue_get_used_addr(vdev, idx);
     vq->used_user = NULL;
 
-    if (vq->desc_phys == 0) {
+    if (vq->desc_phys == 0 &&
+        !virtio_vdev_has_feature(vdev, VIRTIO_F_VERSION_1)) {
         /* Queue might not be ready for start */
         return 0;
     }
@@ -1561,7 +1562,8 @@ static int do_vhost_virtqueue_stop(struct vhost_dev *dev,
 
     trace_vhost_virtqueue_stop_in(dev, vdev->name, idx);
 
-    if (virtio_queue_get_desc_addr(vdev, idx) == 0) {
+    if (virtio_queue_get_desc_addr(vdev, idx) == 0 &&
+        !virtio_vdev_has_feature(vdev, VIRTIO_F_VERSION_1)) {
         /* Don't stop the virtqueue which might have not been started */
         return 0;
     }
