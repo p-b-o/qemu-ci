@@ -1,0 +1,66 @@
+Looking up 20261208153936.1773531-1-khushit.shah@nutanix.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 22 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 224 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH RFC v5 1/21] target/arm: expose SYSREG_ props for REVIDR_EL1 and AIDR_EL1
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-2-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 2/21] target/arm/kvm: enable writable implementation ID registers
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-3-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 3/21] target/arm/kvm: read all ID registers from KVM
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-4-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 4/21] target/arm: expose all ID register fields as properties
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-5-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 5/21] target/arm: let SYSREG_ props drive KVM vCPU init features
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-6-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 6/21] target/arm: skip creating SYSREG_ properties for few ID registers
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-7-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 7/21] target/arm/kvm: handle writeback to DCZID_EL0
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-8-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 8/21] target/arm: introduce named CPU model infrastructure
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-9-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 9/21] target/arm: fix SVE finalize for named CPU models
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-10-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 10/21] target/arm: disable PMU support for named CPU models
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-11-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 11/21] target/arm: add arm-v9.0-a-v1 named CPU model
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-12-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 12/21] target/arm: add neoverse-v2-v1 named CPU model
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-13-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 13/21] target/arm: add graviton4-v1 named CPU model
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-14-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 14/21] target/arm: add grace-v1 named CPU model
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-15-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 15/21] target/arm: fail named CPU models on unknown non-zero feature ID regs
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-16-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 16/21] target/arm/qmp: allow named CPU models on cpu-model-expansion
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-17-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 17/21] target/arm/kvm: compute host-supported values for ID register fields
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-18-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 18/21] target/arm: report 0 as supported for ID fields gated by vCPU init flags
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-19-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 19/21] qmp: add query-cpu-props-info command
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-20-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 20/21] target/arm/qmp: implement query-cpu-props-info for KVM
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-21-khushit.shah@nutanix.com
+  [32m✓[0m [PATCH RFC v5 21/21] target/arm/qmp: hook blockers in query-cpu-definitions
+    + Link: https://lore.kernel.org/qemu-devel/20261208153936.1773531-22-khushit.shah@nutanix.com
+  ---
+  [32m✓[0m Signed: DKIM/nutanix.com
+---
+Total patches: 21
+---
+Applying: target/arm: expose SYSREG_ props for REVIDR_EL1 and AIDR_EL1
+Patch failed at 0001 target/arm: expose SYSREG_ props for REVIDR_EL1 and AIDR_EL1
+error: scripts/update-aarch64-cpu-sysreg-properties.py: does not exist in index
+error: target/arm/cpu-idregs.h.inc: does not exist in index
+error: patch failed: target/arm/cpu64.c:1092
+error: target/arm/cpu64.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
