@@ -671,23 +671,20 @@ int vhost_net_virtqueue_restart(VirtIODevice *vdev, NetClientState *nc,
         r = vhost_net_set_backend(&net->dev, &file);
         if (r < 0) {
             r = -errno;
-            goto err_start;
+            goto err_backend;
         }
     }
 
     return 0;
 
+err_backend:
+    vhost_virtqueue_stop(&net->dev,
+                         vdev,
+                         net->dev.vqs + idx,
+                         net->dev.vq_index + idx,
+                         false);
 err_start:
     error_report("Error when restarting the queue.");
-
-    if (net->nc->info->type == NET_CLIENT_DRIVER_TAP) {
-        file.fd = VHOST_FILE_UNBIND;
-        file.index = idx;
-        int ret = vhost_net_set_backend(&net->dev, &file);
-        assert(ret >= 0);
-    }
-
-    vhost_dev_stop(&net->dev, vdev, false, false);
 
     return r;
 }
