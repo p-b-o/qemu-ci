@@ -1,0 +1,45 @@
+Looking up 20261208085744.1072270-1-subrahmanya.lingappa@oss.qualcomm.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 8 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH 1/7] riscv: add RPMI CPPC service
+    + Link: https://lore.kernel.org/qemu-devel/20261208085744.1072270-2-subrahmanya.lingappa@oss.qualcomm.com
+  [32m✓[0m [PATCH 2/7] riscv: add RPMI SysMSI service
+    + Link: https://lore.kernel.org/qemu-devel/20261208085744.1072270-3-subrahmanya.lingappa@oss.qualcomm.com
+  [32m✓[0m [PATCH 3/7] riscv: add RPMI clock service
+    + Link: https://lore.kernel.org/qemu-devel/20261208085744.1072270-4-subrahmanya.lingappa@oss.qualcomm.com
+  [32m✓[0m [PATCH 4/7] hw/misc: add RISC-V RPMI logging service
+    + Link: https://lore.kernel.org/qemu-devel/20261208085744.1072270-5-subrahmanya.lingappa@oss.qualcomm.com
+  [32m✓[0m [PATCH 5/7] docs/system/riscv: document virt RPMI support
+    + Link: https://lore.kernel.org/qemu-devel/20261208085744.1072270-6-subrahmanya.lingappa@oss.qualcomm.com
+  [32m✓[0m [PATCH 6/7] tests/qtest: add RISC-V RPMI coverage
+    + Link: https://lore.kernel.org/qemu-devel/20261208085744.1072270-7-subrahmanya.lingappa@oss.qualcomm.com
+  [32m✓[0m [PATCH 7/7] tests/functional: add RISC-V RPMI virt guest smoke
+    + Link: https://lore.kernel.org/qemu-devel/20261208085744.1072270-8-subrahmanya.lingappa@oss.qualcomm.com
+  ---
+  [32m✓[0m Signed: DKIM/oss.qualcomm.com
+---
+Total patches: 7
+---
+Applying: riscv: add RPMI CPPC service
+Patch failed at 0001 riscv: add RPMI CPPC service
+error: patch failed: hw/misc/meson.build:187
+error: hw/misc/meson.build: patch does not apply
+error: hw/misc/riscv_rpmi.c: does not exist in index
+error: hw/misc/riscv_rpmi_internal.h: does not exist in index
+error: patch failed: hw/riscv/server_platform_ref.c:70
+error: hw/riscv/server_platform_ref.c: patch does not apply
+error: patch failed: hw/riscv/virt.c:112
+error: hw/riscv/virt.c: patch does not apply
+error: include/hw/misc/riscv_rpmi.h: does not exist in index
+error: patch failed: include/hw/riscv/virt.h:85
+error: include/hw/riscv/virt.h: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
