@@ -1,0 +1,77 @@
+Looking up 20261209201627.358877-1-mathieu.poirier@linaro.org
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 25 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 251 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH v7 1/24] linux-headers: Add RME related definitions
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-2-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 2/24] target/arm: Add confidential guest support
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-3-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 3/24] target/arm/kvm-rme: Add mechanic to initialize realms
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-4-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 4/24] target/arm/kvm: Split kvm_arch_get/put_registers
+    + Based-on: <20260528000416.8161-1-michael.roth@amd.com> ([32m✓[0m DKIM/redhat.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-5-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 5/24] target/arm/kvm-rme: Initialize vCPU
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-6-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 6/24] target/arm/kvm: Create scratch Realm VM when requested
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-7-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 7/24] target/arm/kvm: Use kvm_vm_check_extension() where necessary
+    + Based-on: <20260528000416.8161-1-michael.roth@amd.com> ([32m✓[0m DKIM/redhat.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-8-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 8/24] target/arm/kvm: Add support for PSCI 0.2 to 'features' flag
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-9-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 9/24] target/arm/kvm-rme: Keep track of images loaded in Realm memory
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-10-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 10/24] target/arm/kvm-rme: Populate Realm with runtime images
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-11-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 11/24] target/arm/cpu: Set number of breakpoints and watchpoints in KVM
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-12-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 12/24] target/arm/cpu: Set number of PMU counters in KVM
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-13-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 13/24] target/arm/cpu: Don't read Realm registers
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-14-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 14/24] target/arm/cpu: Don't adjust virtual counter for Realms
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-15-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 15/24] hw/arm/virt: Set proper conduit method for Realms
+    + Based-on: <20260528000416.8161-1-michael.roth@amd.com> ([32m✓[0m DKIM/redhat.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-16-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 16/24] hw/arm/virt: Embed Realm VM type with IPA address space
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-17-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 17/24] hw/arm/virt: Reserve one bit of guest physical address for RME
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-18-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 18/24] hw/arm/virt: Disable DTB randomness for confidential VMs
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-19-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 19/24] hw/arm/virt: Move virt_flash_create() to machvirt_init()
+    + Based-on: <20260528000416.8161-1-michael.roth@amd.com> ([32m✓[0m DKIM/redhat.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-20-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 20/24] hw/arm/virt: Use RAM instead of flash for confidential guest firmware
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-21-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 21/24] target/arm/kvm-rme: Add DMA remapping for the shared memory region
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-22-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 22/24] docs/interop/firmware.json: Add arm-rme firmware feature
+    + Based-on: <20260528000416.8161-1-michael.roth@amd.com> ([32m✓[0m DKIM/redhat.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-23-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 23/24] hw/arm/boot: Load DTB as is for confidential VMs
+    + Based-on: <20260528000416.8161-1-michael.roth@amd.com> ([32m✓[0m DKIM/redhat.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-24-mathieu.poirier@linaro.org
+  [32m✓[0m [PATCH v7 24/24] hw/arm/boot: Skip bootloader for confidential guests
+    + Based-on: <20260528000416.8161-1-michael.roth@amd.com> ([32m✓[0m DKIM/redhat.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261209201627.358877-25-mathieu.poirier@linaro.org
+  ---
+  [32m✓[0m Signed: DKIM/linaro.org
+---
+Total patches: 24
+---
+Applying: linux-headers: Add RME related definitions
+Patch failed at 0001 linux-headers: Add RME related definitions
+error: patch failed: linux-headers/linux/kvm.h:988
+error: linux-headers/linux/kvm.h: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
