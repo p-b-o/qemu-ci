@@ -2104,4 +2104,8 @@ bool arm_cpu_match_cpreg_mig_tolerance(ARMCPU *cpu, uint64_t kvmidx,
  */
 void arm_set_cpu_power_state(ARMCPU *cpu, ARMPSCIState state);
 
+#ifndef CONFIG_USER_ONLY
+void arm_pmu_reset(ARMCPU *cpu);
+#endif
+
 #endif
