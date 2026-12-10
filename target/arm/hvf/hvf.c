@@ -1581,8 +1581,6 @@ static bool hvf_handle_psci_call(CPUState *cpu, int *excp_ret)
     };
     uint64_t context_id, mpidr;
     bool target_aarch64 = true;
-    CPUState *target_cpu_state;
-    ARMCPU *target_cpu;
     uint64_t entry;
     int32_t ret = 0;
 
@@ -1598,23 +1596,9 @@ static bool hvf_handle_psci_call(CPUState *cpu, int *excp_ret)
         break;
     case QEMU_PSCI_0_2_FN_AFFINITY_INFO:
     case QEMU_PSCI_0_2_FN64_AFFINITY_INFO:
-        mpidr = param[1];
-
-        switch (param[2]) {
-        case 0:
-            target_cpu_state = arm_get_cpu_by_id(mpidr);
-            if (!target_cpu_state) {
-                ret = QEMU_PSCI_RET_INVALID_PARAMS;
-                break;
-            }
-            target_cpu = ARM_CPU(target_cpu_state);
-
-            ret = target_cpu->power_state;
-            break;
-        default:
-            /* Everything above affinity level 0 is always on. */
-            ret = 0;
-        }
+        ret = arm_get_affinity_info(
+            param[0] == QEMU_PSCI_0_2_FN64_AFFINITY_INFO,
+            param[1], (uint32_t)param[2]);
         break;
     case QEMU_PSCI_0_2_FN_SYSTEM_RESET:
         qemu_system_reset_request(SHUTDOWN_CAUSE_GUEST_RESET);

@@ -30,6 +30,20 @@
 CPUState *arm_get_cpu_by_id(uint64_t cpuid);
 
 /*
+ * arm_get_affinity_info:
+ * @is_64bit: true for 64-bit AFFINITY_INFO, false for 32-bit AFFINITY_INFO
+ * @mpidr: target affinity MPIDR value
+ * @lowest_affinity_level: lowest affinity level to match (0..3)
+ *
+ * Aggregate power states of all ARM CPUs matching @mpidr at or above
+ * @lowest_affinity_level per Arm DEN0022 PSCI AFFINITY_INFO.
+ *
+ * Returns: PSCI_ON, PSCI_ON_PENDING, PSCI_OFF, or QEMU_PSCI_RET_INVALID_PARAMS.
+ */
+int32_t arm_get_affinity_info(bool is_64bit, uint64_t mpidr,
+                              uint32_t lowest_affinity_level);
+
+/*
  * arm_set_cpu_on:
  * @cpuid: the id of the CPU we want to start/wake up.
  * @entry: the address the CPU shall start from.
