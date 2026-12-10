@@ -11,6 +11,7 @@
 #include "cpu-features.h"
 #include "cpregs.h"
 #include "internals.h"
+#include "system/tcg.h"
 
 
 #define ARM_CPU_FREQ 1000000000 /* FIXME: 1 GHz, should be configurable */
@@ -437,6 +438,18 @@ static void pmu_update_irq(CPUARMState *env)
     qemu_set_irq(cpu->pmu_interrupt, level);
 #endif
 }
+
+#ifndef CONFIG_USER_ONLY
+void arm_pmu_reset(ARMCPU *cpu)
+{
+    if (cpu->pmu_timer) {
+        timer_del(cpu->pmu_timer);
+    }
+    if (tcg_enabled()) {
+        pmu_update_irq(&cpu->env);
+    }
+}
+#endif
 
 static bool pmccntr_clockdiv_enabled(CPUARMState *env)
 {

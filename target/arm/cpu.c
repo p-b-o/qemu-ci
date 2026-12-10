@@ -674,6 +674,9 @@ static void arm_cpu_reset_hold(Object *obj, ResetType type)
     arm_set_ah_fp_behaviours(&env->vfp.fp_status[FPST_AH_F16]);
 
 #ifndef CONFIG_USER_ONLY
+    if (arm_feature(env, ARM_FEATURE_PMU)) {
+        arm_pmu_reset(cpu);
+    }
     arm_set_cpu_power_state(cpu, cs->start_powered_off ? PSCI_OFF : PSCI_ON);
 
     if (kvm_enabled()) {
