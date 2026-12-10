@@ -89,9 +89,6 @@ void arm_handle_psci_call(ARMCPU *cpu)
     }
 
     switch (param[0]) {
-        CPUState *target_cpu_state;
-        ARMCPU *target_cpu;
-
     case QEMU_PSCI_0_2_FN_PSCI_VERSION:
         ret = QEMU_PSCI_VERSION_1_1;
         break;
@@ -100,24 +97,10 @@ void arm_handle_psci_call(ARMCPU *cpu)
         break;
     case QEMU_PSCI_0_2_FN_AFFINITY_INFO:
     case QEMU_PSCI_0_2_FN64_AFFINITY_INFO:
-        mpidr = param[1];
-
-        switch (param[2]) {
-        case 0:
-            target_cpu_state = arm_get_cpu_by_id(mpidr);
-            if (!target_cpu_state) {
-                ret = QEMU_PSCI_RET_INVALID_PARAMS;
-                break;
-            }
-            target_cpu = ARM_CPU(target_cpu_state);
-
-            g_assert(bql_locked());
-            ret = target_cpu->power_state;
-            break;
-        default:
-            /* Everything above affinity level 0 is always on. */
-            ret = 0;
-        }
+        g_assert(bql_locked());
+        ret = arm_get_affinity_info(
+            param[0] == QEMU_PSCI_0_2_FN64_AFFINITY_INFO,
+            param[1], (uint32_t)param[2]);
         break;
     case QEMU_PSCI_0_2_FN_SYSTEM_RESET:
         qemu_system_reset_request(SHUTDOWN_CAUSE_GUEST_RESET);

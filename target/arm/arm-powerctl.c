@@ -38,6 +38,69 @@ CPUState *arm_get_cpu_by_id(uint64_t id)
     return NULL;
 }
 
+int32_t arm_get_affinity_info(bool is_64bit, uint64_t mpidr,
+                              uint32_t lowest_affinity_level)
+{
+    uint64_t mask;
+    CPUState *cs;
+    bool found = false;
+    bool any_on_pending = false;
+
+    assert(bql_locked());
+
+    if (!is_64bit) {
+        mpidr &= UINT32_MAX;
+    }
+
+    switch (lowest_affinity_level) {
+    case 0:
+        mask = ARM64_AFFINITY_MASK;
+        break;
+    case 1:
+        mask = ARM_AFF1_MASK | ARM_AFF2_MASK | ARM_AFF3_MASK;
+        break;
+    case 2:
+        mask = ARM_AFF2_MASK | ARM_AFF3_MASK;
+        break;
+    case 3:
+        if (!is_64bit) {
+            return QEMU_PSCI_RET_INVALID_PARAMS;
+        }
+        mask = ARM_AFF3_MASK;
+        break;
+    default:
+        return QEMU_PSCI_RET_INVALID_PARAMS;
+    }
+
+    if (mpidr & ~ARM64_AFFINITY_MASK) {
+        return QEMU_PSCI_RET_INVALID_PARAMS;
+    }
+
+    CPU_FOREACH(cs) {
+        ARMCPU *target_cpu = ARM_CPU(object_dynamic_cast(OBJECT(cs),
+                                                         TYPE_ARM_CPU));
+        if (!target_cpu) {
+            continue;
+        }
+        if ((arm_cpu_mp_affinity(target_cpu) & mask) == (mpidr & mask)) {
+            ARMPSCIState state = qatomic_read(&target_cpu->power_state);
+
+            found = true;
+            if (state == PSCI_ON) {
+                return PSCI_ON;
+            }
+            if (state == PSCI_ON_PENDING) {
+                any_on_pending = true;
+            }
+        }
+    }
+
+    if (!found) {
+        return QEMU_PSCI_RET_INVALID_PARAMS;
+    }
+    return any_on_pending ? PSCI_ON_PENDING : PSCI_OFF;
+}
+
 struct CpuOnInfo {
     uint64_t entry;
     uint64_t context_id;
