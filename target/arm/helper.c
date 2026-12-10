@@ -1732,6 +1732,9 @@ static void gt_timer_reset(CPUARMState *env, const ARMCPRegInfo *ri,
     ARMCPU *cpu = env_archcpu(env);
 
     timer_del(cpu->gt_timer[timeridx]);
+    if (tcg_enabled()) {
+        gt_update_irq(cpu, timeridx);
+    }
 }
 
 static uint64_t gt_cnt_read(CPUARMState *env, const ARMCPRegInfo *ri)
