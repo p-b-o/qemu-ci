@@ -32,11 +32,29 @@ static int gic_pre_save(void *opaque)
 {
     GICState *s = (GICState *)opaque;
     ARMGICCommonClass *c = ARM_GIC_COMMON_GET_CLASS(s);
+    int i;
 
     if (c->pre_save) {
         c->pre_save(s);
     }
 
+    /*
+     * Mirror CPU0's internal-interrupt trigger configuration into the legacy
+     * boolean wire field so migration streams without differing per-CPU PPI
+     * trigger modes stay 100% compatible with older QEMU versions.
+     */
+    for (i = 0; i < GIC_INTERNAL; i++) {
+        s->irq_state[i].edge_trigger = (s->ppi_edge_trigger[i] & 1) != 0;
+    }
+
+    return 0;
+}
+
+static int gic_pre_load(void *opaque)
+{
+    GICState *s = (GICState *)opaque;
+
+    s->ppi_edge_trigger_migrated = false;
     return 0;
 }
 
@@ -44,10 +62,46 @@ static int gic_post_load(void *opaque, int version_id)
 {
     GICState *s = (GICState *)opaque;
     ARMGICCommonClass *c = ARM_GIC_COMMON_GET_CLASS(s);
+    int i;
+
+    /*
+     * If migrating from an older QEMU that did not emit the per-CPU PPI
+     * edge_trigger subsection, expand the legacy boolean across all CPUs.
+     */
+    if (!s->ppi_edge_trigger_migrated) {
+        for (i = 0; i < GIC_INTERNAL; i++) {
+            s->ppi_edge_trigger[i] =
+                s->irq_state[i].edge_trigger ? ALL_CPU_MASK : 0;
+        }
+    }
 
     if (c->post_load) {
         c->post_load(s);
     }
+    return 0;
+}
+
+static bool gic_ppi_edge_trigger_needed(void *opaque)
+{
+    GICState *s = (GICState *)opaque;
+    uint8_t cpu_mask = (1U << s->num_cpu) - 1;
+    int i;
+
+    for (i = 0; i < GIC_INTERNAL; i++) {
+        uint8_t expected = s->irq_state[i].edge_trigger ? cpu_mask : 0;
+
+        if ((s->ppi_edge_trigger[i] & cpu_mask) != expected) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static int gic_ppi_edge_trigger_post_load(void *opaque, int version_id)
+{
+    GICState *s = (GICState *)opaque;
+
+    s->ppi_edge_trigger_migrated = true;
     return 0;
 }
 
@@ -98,10 +152,23 @@ static const VMStateDescription vmstate_gic_virt_state = {
     }
 };
 
+static const VMStateDescription vmstate_gic_ppi_edge_trigger = {
+    .name = "arm_gic/ppi_edge_trigger",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .needed = gic_ppi_edge_trigger_needed,
+    .post_load = gic_ppi_edge_trigger_post_load,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT8_ARRAY(ppi_edge_trigger, GICState, GIC_INTERNAL),
+        VMSTATE_END_OF_LIST()
+    }
+};
+
 static const VMStateDescription vmstate_gic = {
     .name = "arm_gic",
     .version_id = 12,
     .minimum_version_id = 12,
+    .pre_load = gic_pre_load,
     .pre_save = gic_pre_save,
     .post_load = gic_post_load,
     .fields = (const VMStateField[]) {
@@ -124,6 +191,7 @@ static const VMStateDescription vmstate_gic = {
     },
     .subsections = (const VMStateDescription * const []) {
         &vmstate_gic_virt_state,
+        &vmstate_gic_ppi_edge_trigger,
         NULL
     }
 };
@@ -293,6 +361,7 @@ static void arm_gic_common_reset_hold(Object *obj, ResetType type)
     }
 
     memset(s->irq_state, 0, GIC_MAXIRQ * sizeof(gic_irq_state));
+    memset(s->ppi_edge_trigger, 0, sizeof(s->ppi_edge_trigger));
     arm_gic_common_reset_irq_state(s, 0, resetprio);
 
     if (s->virt_extn) {
@@ -304,7 +373,7 @@ static void arm_gic_common_reset_hold(Object *obj, ResetType type)
 
     for (i = 0; i < GIC_NR_SGIS; i++) {
         GIC_DIST_SET_ENABLED(i, ALL_CPU_MASK);
-        GIC_DIST_SET_EDGE_TRIGGER(i);
+        GIC_DIST_SET_EDGE_TRIGGER(i, ALL_CPU_MASK);
     }
 
     for (i = 0; i < ARRAY_SIZE(s->priority2); i++) {

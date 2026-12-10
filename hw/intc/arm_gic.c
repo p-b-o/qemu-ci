@@ -355,7 +355,8 @@ static void gic_set_irq_11mpcore(GICState *s, int irq, int level,
 {
     if (level) {
         GIC_DIST_SET_LEVEL(irq, cm);
-        if (GIC_DIST_TEST_EDGE_TRIGGER(irq) || GIC_DIST_TEST_ENABLED(irq, cm)) {
+        if (GIC_DIST_TEST_EDGE_TRIGGER(irq, cm) ||
+            GIC_DIST_TEST_ENABLED(irq, cm)) {
             DPRINTF("Set %d pending mask %x\n", irq, target);
             GIC_DIST_SET_PENDING(irq, target);
         }
@@ -370,7 +371,7 @@ static void gic_set_irq_generic(GICState *s, int irq, int level,
     if (level) {
         GIC_DIST_SET_LEVEL(irq, cm);
         DPRINTF("Set %d pending mask %x\n", irq, target);
-        if (GIC_DIST_TEST_EDGE_TRIGGER(irq)) {
+        if (GIC_DIST_TEST_EDGE_TRIGGER(irq, cm)) {
             GIC_DIST_SET_PENDING(irq, target);
         }
     } else {
@@ -912,7 +913,8 @@ static void gic_complete_irq(GICState *s, int cpu, int irq, MemTxAttrs attrs)
     if (s->revision == REV_11MPCORE) {
         /* Mark level triggered interrupts as pending if they are still
            raised.  */
-        if (!GIC_DIST_TEST_EDGE_TRIGGER(irq) && GIC_DIST_TEST_ENABLED(irq, cm)
+        if (!GIC_DIST_TEST_EDGE_TRIGGER(irq, cm)
+            && GIC_DIST_TEST_ENABLED(irq, cm)
             && GIC_DIST_TEST_LEVEL(irq, cm)
             && (GIC_DIST_TARGET(irq) & cm) != 0) {
             DPRINTF("Set %d pending mask %x\n", irq, cm);
@@ -1108,7 +1110,7 @@ static uint8_t gic_dist_readb(void *opaque, hwaddr offset, MemTxAttrs attrs)
             if (GIC_DIST_TEST_MODEL(irq + i)) {
                 res |= (1 << (i * 2));
             }
-            if (GIC_DIST_TEST_EDGE_TRIGGER(irq + i)) {
+            if (GIC_DIST_TEST_EDGE_TRIGGER(irq + i, cm)) {
                 res |= (2 << (i * 2));
             }
         }
@@ -1271,7 +1273,7 @@ static void gic_dist_writeb(void *opaque, hwaddr offset,
                  */
                 if (s->revision == REV_11MPCORE
                         && GIC_DIST_TEST_LEVEL(irq + i, mask)
-                        && !GIC_DIST_TEST_EDGE_TRIGGER(irq + i)) {
+                        && !GIC_DIST_TEST_EDGE_TRIGGER(irq + i, cm)) {
                     DPRINTF("Set %d pending mask %x\n", irq + i, mask);
                     GIC_DIST_SET_PENDING(irq + i, mask);
                 }
@@ -1443,10 +1445,12 @@ static void gic_dist_writeb(void *opaque, hwaddr offset,
                     GIC_DIST_CLEAR_MODEL(irq + i);
                 }
             }
+            int mask = (irq < GIC_INTERNAL) ? (1 << cpu) : ALL_CPU_MASK;
+
             if (value & (2 << (i * 2))) {
-                GIC_DIST_SET_EDGE_TRIGGER(irq + i);
+                GIC_DIST_SET_EDGE_TRIGGER(irq + i, mask);
             } else {
-                GIC_DIST_CLEAR_EDGE_TRIGGER(irq + i);
+                GIC_DIST_CLEAR_EDGE_TRIGGER(irq + i, mask);
             }
         }
     } else if (offset < 0xf10) {

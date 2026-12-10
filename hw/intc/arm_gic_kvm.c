@@ -188,11 +188,15 @@ static void translate_active(GICState *s, int irq, int cpu,
 static void translate_trigger(GICState *s, int irq, int cpu,
                               uint32_t *field, bool to_kernel)
 {
+    int cm = (irq < GIC_INTERNAL) ? (1 << cpu) : ALL_CPU_MASK;
+
     if (to_kernel) {
-        *field = (GIC_DIST_TEST_EDGE_TRIGGER(irq)) ? 0x2 : 0x0;
+        *field = GIC_DIST_TEST_EDGE_TRIGGER(irq, cm) ? 0x2 : 0x0;
     } else {
         if (*field & 0x2) {
-            GIC_DIST_SET_EDGE_TRIGGER(irq);
+            GIC_DIST_SET_EDGE_TRIGGER(irq, cm);
+        } else {
+            GIC_DIST_CLEAR_EDGE_TRIGGER(irq, cm);
         }
     }
 }

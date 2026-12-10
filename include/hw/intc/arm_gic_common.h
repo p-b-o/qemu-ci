@@ -85,6 +85,9 @@ struct GICState {
     uint32_t cpu_ctlr[GIC_NCPU_VCPU];
 
     gic_irq_state irq_state[GIC_MAXIRQ];
+    /* Per-CPU edge-trigger bitmask for internal interrupts (SGIs/PPIs). */
+    uint8_t ppi_edge_trigger[GIC_INTERNAL];
+    bool ppi_edge_trigger_migrated;
     uint8_t irq_target[GIC_MAXIRQ];
     uint8_t priority1[GIC_INTERNAL][GIC_NCPU];
     uint8_t priority2[GIC_MAXIRQ - GIC_INTERNAL];
