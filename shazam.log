@@ -1,0 +1,46 @@
+Looking up 20261210000118.1212-1-daniel.barboza@oss.qualcomm.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 13 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH 1/12] target/riscv/csr.c: make htinst writable
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-2-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 2/12] target/riscv: do not write hstatus WPRI bits
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-3-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 3/12] target/riscv/pmp.c: move pmpaddr read masking to pmpaddr_csr_read()
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-4-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 4/12] target/riscv/tcg/pmp.c: mask WARL zero bits in pmpaddr_csr_write()
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-5-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 5/12] target/riscv: remove fault_pte_addr from get_physical_address()
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-6-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 6/12] target/riscv: do not set guest_phys_addr_fault outside of get_physical_address()
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-7-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 7/12] target/riscv: clear first_stage_error flag in second stage start
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-8-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 8/12] target/riscv/tcg/cpu_helper.c: set write_gva for EXCP_BREAKPOINT
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-9-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 9/12] target/riscv/tcg: use 'write_gva' to write mstatus.GVA
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-10-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 10/12] target/riscv/tcg: do not change hstatus/htinval/htinst in VS-mode traps
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-11-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 11/12] target/riscv/tcg: check HENVCFG_(ADUE|PBMTE) for HLV and friends
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-12-daniel.barboza@oss.qualcomm.com
+  [32m✓[0m [PATCH 12/12] target/riscv: accept zfh and zvfh for fli.h
+    + Link: https://lore.kernel.org/qemu-devel/20261210000118.1212-13-daniel.barboza@oss.qualcomm.com
+  ---
+  [32m✓[0m Signed: DKIM/oss.qualcomm.com
+---
+Total patches: 12
+---
+Applying: target/riscv/csr.c: make htinst writable
+Patch failed at 0001 target/riscv/csr.c: make htinst writable
+error: patch failed: tests/tcg/riscv64/system/meson.build:176
+error: tests/tcg/riscv64/system/meson.build: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
