@@ -1,0 +1,26 @@
+Looking up 20261210125446.9703-1-puranikyashaswinsharma@gmail.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 3 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH 1/2] hw/net/can/ctucan: OR the interrupt lines of the two cores
+    + Link: https://lore.kernel.org/qemu-devel/20261210125446.9703-2-puranikyashaswinsharma@gmail.com
+  [32m✓[0m [PATCH 2/2] tests/qtest/ctucan-test: check the INTx pin that the two cores share
+    + Link: https://lore.kernel.org/qemu-devel/20261210125446.9703-3-puranikyashaswinsharma@gmail.com
+  ---
+  [32m✓[0m Signed: DKIM/gmail.com
+---
+Total patches: 2
+---
+Applying: hw/net/can/ctucan: OR the interrupt lines of the two cores
+Applying: tests/qtest/ctucan-test: check the INTx pin that the two cores share
+Patch failed at 0002 tests/qtest/ctucan-test: check the INTx pin that the two cores share
+error: tests/qtest/ctucan-test.c: does not exist in index
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
