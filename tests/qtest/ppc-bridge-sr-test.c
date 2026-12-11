@@ -8,6 +8,9 @@
  * at 0 of a machine with no firmware and started there; 'sc 1' takes it
  * to 0xc00 in hypervisor state, where it switches to 32-bit mode, runs
  * the test and stores 0x1234 at DONE when it has stored its results.
+ *
+ * Hypervisor state is needed for SDR1, which is a hypervisor resource
+ * on a CPU with MSR[HV].
  */
 
 #include "qemu/osdep.h"
@@ -73,6 +76,54 @@ static const uint32_t prog_mfsr[] = {
     0x91e01000,     /* stw r15,0x1000(0) */
 };
 
+/*
+ * Segment 1 is read through VSID_A, moved to VSID_B with mtsr and read
+ * again.  The hash table has one 4 KB page for each VSID.
+ */
+#define HTAB        0x40000     /* SDR1 HTABORG, HTABSIZE 0: 256 KB */
+#define PAGE_A      0x20000
+#define PAGE_B      0x21000
+#define VSID_A      0x123
+#define VSID_B      0x456
+
+static const uint32_t prog_flush[] = {
+    0x38000000,     /* li r0,0 */
+    0x7c000164,     /* mtmsrd r0 */
+    0x4c00012c,     /* isync */
+    0x3c600004,     /* lis r3,4 */
+    0x7c7903a6,     /* mtsdr1 r3 */
+    0x38800123,     /* li r4,0x123 */
+    0x7c8101a4,     /* mtsr 1,r4 */
+    0x38a00010,     /* li r5,0x10 */
+    0x7ca00164,     /* mtmsrd r5 */
+    0x4c00012c,     /* isync */
+    0x3cc01000,     /* lis r6,0x1000 */
+    0x80e60000,     /* lwz r7,0(r6) */
+    0x39000456,     /* li r8,0x456 */
+    0x4c00012c,     /* isync */
+    0x7d0101a4,     /* mtsr 1,r8 */
+    0x4c00012c,     /* isync */
+    0x81260000,     /* lwz r9,0(r6) */
+    0x7c000164,     /* mtmsrd r0 */
+    0x4c00012c,     /* isync */
+    0x90e01000,     /* stw r7,0x1000(0) */
+    0x91201004,     /* stw r9,0x1004(0) */
+};
+
+/*
+ * Power ISA 2.02 Book III 4.5.3: for a 4 KB page the primary hash is
+ * the low 39 bits of the VSID XORed with the 16-bit page index, and
+ * HTABSIZE 0 takes its low 11 bits as the PTEG index.  Figure 23: the
+ * AVPN is the VSID followed by EA bits 36:40 (zero here).
+ */
+static void put_pte(uint8_t *mem, uint64_t vsid, uint64_t ra)
+{
+    uint32_t pteg = HTAB + (vsid & 0x7ff) * 128;
+
+    stq_be_p(mem + pteg, (vsid << 12) | 1);          /* AVPN, V */
+    stq_be_p(mem + pteg + 8, ra | 0x180 | 2);        /* R, C, PP=RW */
+}
+
 static void put_insns(uint8_t *mem, uint32_t addr, const uint32_t *insns,
                       size_t n)
 {
@@ -130,6 +181,22 @@ static void test_mfsr(void)
     qtest_quit(qts);
 }
 
+static void test_flush(void)
+{
+    g_autofree uint8_t *mem = g_malloc0(PROG_SIZE);
+    QTestState *qts;
+
+    put_pte(mem, VSID_A, PAGE_A);
+    put_pte(mem, VSID_B, PAGE_B);
+    stl_be_p(mem + PAGE_A, 0x1111);
+    stl_be_p(mem + PAGE_B, 0x2222);
+
+    qts = run_prog(mem, prog_flush, ARRAY_SIZE(prog_flush));
+    g_assert_cmphex(qtest_readl(qts, RESULT), ==, 0x1111);
+    g_assert_cmphex(qtest_readl(qts, RESULT + 4), ==, 0x2222);
+    qtest_quit(qts);
+}
+
 int main(int argc, char **argv)
 {
     g_test_init(&argc, &argv, NULL);
@@ -137,6 +204,7 @@ int main(int argc, char **argv)
     if (qtest_has_accel("tcg") && qtest_has_cpu_model("970")) {
         qtest_add_func("/ppc/bridge/mtsr", test_mtsr);
         qtest_add_func("/ppc/bridge/mfsr", test_mfsr);
+        qtest_add_func("/ppc/bridge/flush", test_flush);
     }
 
     return g_test_run();

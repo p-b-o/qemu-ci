@@ -366,6 +366,15 @@ void HELPER(store_sr)(CPUPPCState *env, target_ulong srnum, target_ulong value)
         vsid = (value & 0x7ffffff) << SLB_VSID_SHIFT;
         vsid |= ((value >> 27) & 0xf) << 8;
 
+        /*
+         * Power ISA 2.02 Book III chapter 7 asks for no slbie around
+         * mtsr, only context synchronisation: before and after it for
+         * data access (Table 1), after it for instruction fetch (Table
+         * 2).  So the old translations of the segment go here.
+         */
+        if (env->slb[srnum].esid != esid || env->slb[srnum].vsid != vsid) {
+            env->tlb_need_flush |= TLB_NEED_LOCAL_FLUSH;
+        }
         ppc_store_slb(cpu, srnum, esid, vsid);
     } else
 #endif
