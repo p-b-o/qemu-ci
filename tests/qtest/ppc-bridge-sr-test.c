@@ -59,6 +59,20 @@ static const uint32_t prog_mtsr[] = {
     0xf9801000,     /* std r12,0x1000(0) */
 };
 
+/* Segment 3 gets Ks, Kp, N and VSID 0xabcdef; mfsr reads it back */
+#define MFSR_VALUE  (SR_KS | SR_KP | SR_N | 0xabcdef)
+
+static const uint32_t prog_mfsr[] = {
+    0x3dc070ab,     /* lis r14,0x70ab */
+    0x61cecdef,     /* ori r14,r14,0xcdef */
+    0x38000000,     /* li r0,0 */
+    0x7c000164,     /* mtmsrd r0 */
+    0x4c00012c,     /* isync */
+    0x7dc301a4,     /* mtsr 3,r14 */
+    0x7de304a6,     /* mfsr r15,3 */
+    0x91e01000,     /* stw r15,0x1000(0) */
+};
+
 static void put_insns(uint8_t *mem, uint32_t addr, const uint32_t *insns,
                       size_t n)
 {
@@ -107,12 +121,22 @@ static void test_mtsr(void)
     qtest_quit(qts);
 }
 
+static void test_mfsr(void)
+{
+    g_autofree uint8_t *mem = g_malloc0(PROG_SIZE);
+    QTestState *qts = run_prog(mem, prog_mfsr, ARRAY_SIZE(prog_mfsr));
+
+    g_assert_cmphex(qtest_readl(qts, RESULT), ==, MFSR_VALUE);
+    qtest_quit(qts);
+}
+
 int main(int argc, char **argv)
 {
     g_test_init(&argc, &argv, NULL);
 
     if (qtest_has_accel("tcg") && qtest_has_cpu_model("970")) {
         qtest_add_func("/ppc/bridge/mtsr", test_mtsr);
+        qtest_add_func("/ppc/bridge/mfsr", test_mfsr);
     }
 
     return g_test_run();

@@ -332,8 +332,15 @@ target_ulong HELPER(load_sr)(CPUPPCState *env, target_ulong sr_num)
 {
 #if defined(TARGET_PPC64)
     if (mmu_is_64bit(env->mmu_model)) {
-        /* XXX */
-        return 0;
+        /*
+         * Power ISA 2.02 Book III 9.1: RT37:63 gets the low 27 bits of
+         * the VSID and RT33:36 Ks, Kp, N and L of SLB entry sr_num, the
+         * inverse of what mtsr stores; RT32 is 0.
+         */
+        ppc_slb_t *slb = &env->slb[sr_num & 0xf];
+
+        return ((slb->vsid >> SLB_VSID_SHIFT) & 0x7ffffff) |
+               (((slb->vsid >> 8) & 0xf) << 27);
     }
 #endif
     return env->sr[sr_num];
