@@ -352,9 +352,11 @@ void HELPER(store_sr)(CPUPPCState *env, target_ulong srnum, target_ulong value)
         /* ESID = srnum */
         esid = ((uint64_t)(srnum & 0xf) << 28) | SLB_ESID_V;
 
-        /* VSID = VSID */
-        vsid = (value & 0xfffffff) << 12;
-        /* flags = flags */
+        /*
+         * Power ISA 2.02 Book III 9.1: (RS)37:63 is the low 27 bits of
+         * the VSID, and (RS)33:36 are Ks, Kp, N and L.
+         */
+        vsid = (value & 0x7ffffff) << SLB_VSID_SHIFT;
         vsid |= ((value >> 27) & 0xf) << 8;
 
         ppc_store_slb(cpu, srnum, esid, vsid);
