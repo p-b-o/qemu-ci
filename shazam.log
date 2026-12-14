@@ -1,0 +1,26 @@
+Looking up 20261214073316.3307800-1-clg@redhat.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 3 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH 1/2] vfio/pci: Do cleanup in vfio_pci_put_device()
+    + Link: https://lore.kernel.org/qemu-devel/20261214073316.3307800-2-clg@redhat.com
+  [32m✓[0m [PATCH 2/2] vfio: fix memory leaks during realize failures
+    + Link: https://lore.kernel.org/qemu-devel/20261214073316.3307800-3-clg@redhat.com
+  ---
+  [32m✓[0m Signed: DKIM/redhat.com
+---
+Total patches: 2
+---
+Applying: vfio/pci: Do cleanup in vfio_pci_put_device()
+Patch failed at 0001 vfio/pci: Do cleanup in vfio_pci_put_device()
+error: patch failed: hw/vfio/pci.c:893
+error: hw/vfio/pci.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
