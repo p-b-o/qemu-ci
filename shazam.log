@@ -1,0 +1,27 @@
+Looking up 20261221034616.383731-1-fritchleybohrer@gmail.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 3 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 6 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH v2 1/2] hw/riscv/iommu: Extract MSI PTE fetching
+    + Link: https://lore.kernel.org/qemu-devel/20261221034616.383731-2-fritchleybohrer@gmail.com
+  [32m✓[0m [PATCH v2 2/2] hw/riscv/iommu: Fix MSI translation for debug requests
+    + Link: https://lore.kernel.org/qemu-devel/20261221034616.383731-3-fritchleybohrer@gmail.com
+  ---
+  [32m✓[0m Signed: DKIM/gmail.com
+---
+Total patches: 2
+---
+Applying: hw/riscv/iommu: Extract MSI PTE fetching
+Applying: hw/riscv/iommu: Fix MSI translation for debug requests
+Patch failed at 0002 hw/riscv/iommu: Fix MSI translation for debug requests
+error: patch failed: tests/qtest/iommu-riscv-test.c:25
+error: tests/qtest/iommu-riscv-test.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
