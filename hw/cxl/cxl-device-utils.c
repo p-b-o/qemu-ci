@@ -171,6 +171,12 @@ static void mailbox_reg_write(void *opaque, hwaddr offset, uint64_t value,
         return;
     }
 
+    /* Ignore byte and word writes to Capabilities and both Status registers. */
+    if (size < 4 && (offset < A_CXL_DEV_MAILBOX_CTRL ||
+                     offset >= A_CXL_DEV_MAILBOX_STS)) {
+        return;
+    }
+
     switch (size) {
     case 4:
         mailbox_mem_writel(cxl_dstate->mbox_reg_state32, offset, value);
