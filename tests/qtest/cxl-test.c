@@ -6,6 +6,11 @@
  */
 
 #include "qemu/osdep.h"
+#include "hw/cxl/cxl.h"
+#include "hw/cxl/cxl_device.h"
+#include "hw/pci/pci_ids.h"
+#include "hw/pci/pci_regs.h"
+#include "libqos/pci-pc.h"
 #include "libqtest-single.h"
 
 #define QEMU_PXB_CMD \
@@ -87,6 +92,52 @@
     "-device pxb-cxl,id=cxl.0,bus=pcie.0,bus_nr=52 " \
     QEMU_RP QEMU_T3D_VMEM \
     "-M cxl-fmw.0.targets.0=cxl.0,cxl-fmw.0.size=4G"
+
+static uint64_t cxl_mailbox_start(void)
+{
+    /* QEMU_CFMW puts the root port at 34:00.0. */
+    const unsigned int root_bus = 52;
+    const unsigned int mem_bus = 53;
+    QTestState *qts = qtest_start(QEMU_CFMW " -nodefaults");
+    QPCIBus *pcibus = qpci_new_pc(qts, NULL);
+    g_autofree QPCIDevice *root_port = NULL;
+    g_autofree QPCIDevice *endpoint = NULL;
+    QPCIBar bar;
+    uint64_t bar_size;
+    uint32_t base, limit, cap, offset;
+    uint16_t command;
+
+    root_port = qpci_device_find(pcibus, QPCI_DEVFN(root_bus << 5, 0));
+    g_assert_nonnull(root_port);
+    g_assert_cmphex(qpci_config_readw(root_port, PCI_CLASS_DEVICE),
+                    ==, PCI_CLASS_BRIDGE_PCI);
+    qpci_config_writel(root_port, PCI_PRIMARY_BUS,
+                       root_bus | (mem_bus << 8) | (mem_bus << 16));
+
+    endpoint = qpci_device_find(pcibus, QPCI_DEVFN(mem_bus << 5, 0));
+    g_assert_nonnull(endpoint);
+    g_assert_cmphex(qpci_config_readw(endpoint, PCI_CLASS_DEVICE),
+                    ==, PCI_CLASS_MEMORY_CXL);
+    qpci_config_writel(endpoint, PCI_BASE_ADDRESS_3, 0);
+    bar = qpci_iomap(endpoint, CXL_DEVICE_REG_BAR_IDX, &bar_size);
+    g_assert_false(bar.is_io);
+
+    base = (bar.addr >> 16) & PCI_MEMORY_RANGE_MASK;
+    limit = ((bar.addr + bar_size - 1) >> 16) & PCI_MEMORY_RANGE_MASK;
+    qpci_config_writel(root_port, PCI_MEMORY_BASE, base | (limit << 16));
+    command = qpci_config_readw(root_port, PCI_COMMAND);
+    qpci_config_writew(root_port, PCI_COMMAND, command | PCI_COMMAND_MEMORY);
+    command = qpci_config_readw(endpoint, PCI_COMMAND);
+    qpci_config_writew(endpoint, PCI_COMMAND, command | PCI_COMMAND_MEMORY);
+
+    cap = readl(bar.addr + A_CXL_DEV_MAILBOX_CAP_HDR0);
+    g_assert_cmphex(FIELD_EX32(cap, CXL_DEV_MAILBOX_CAP_HDR0, CAP_ID), ==, 2);
+    offset = readl(bar.addr + A_CXL_DEV_MAILBOX_CAP_HDR1);
+    g_assert_cmphex(offset, >, 0);
+    qpci_free_pc(pcibus);
+
+    return bar.addr + offset;
+}
 
 static void cxl_basic_hb(void)
 {
@@ -303,12 +354,77 @@ static void cxl_virt_2pxb_4rp_4t3d(void)
 }
 #endif /* CONFIG_POSIX */
 
+static void cxl_mailbox_capabilities_ro(void)
+{
+    uint64_t cap = cxl_mailbox_start() + A_CXL_DEV_MAILBOX_CAP;
+    uint32_t before = readl(cap);
+
+    writel(cap, before ^ R_CXL_DEV_MAILBOX_CAP_INT_CAP_MASK);
+    g_assert_cmphex(readl(cap), ==, before);
+    qtest_end();
+}
+
+static void cxl_mailbox_bg_status_ro(void)
+{
+    uint64_t bg = cxl_mailbox_start() + A_CXL_DEV_BG_CMD_STS;
+    uint32_t low = readl(bg);
+    uint32_t high = readl(bg + sizeof(low));
+
+    /* A QWORD read would refresh the backing register from the CCI. */
+    writeq(bg, UINT64_C(1) << R_CXL_DEV_BG_CMD_STS_PERCENTAGE_COMP_SHIFT);
+    g_assert_cmphex(readl(bg), ==, low);
+    g_assert_cmphex(readl(bg + sizeof(low)), ==, high);
+    qtest_end();
+}
+
+static void cxl_mailbox_byte_ro(const void *data)
+{
+    uint64_t reg = cxl_mailbox_start() + GPOINTER_TO_UINT(data);
+    uint8_t before = readb(reg);
+
+    writeb(reg, before ^ 1);
+    g_assert_cmphex(readb(reg), ==, before);
+    qtest_end();
+}
+
+static void cxl_mailbox_word_ro(const void *data)
+{
+    uint64_t reg = cxl_mailbox_start() + GPOINTER_TO_UINT(data);
+    uint16_t before = readw(reg);
+
+    writew(reg, before ^ 1);
+    g_assert_cmphex(readw(reg), ==, before);
+    qtest_end();
+}
+
 int main(int argc, char **argv)
 {
     const char *arch = qtest_get_arch();
 
     g_test_init(&argc, &argv, NULL);
     if (strcmp(arch, "i386") == 0 || strcmp(arch, "x86_64") == 0) {
+        qtest_add_func("/pci/cxl/mailbox/capabilities_ro",
+                       cxl_mailbox_capabilities_ro);
+        qtest_add_func("/pci/cxl/mailbox/bg_status_ro",
+                       cxl_mailbox_bg_status_ro);
+        qtest_add_data_func("/pci/cxl/mailbox/byte_ro/capabilities",
+                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_CAP + 1),
+                            cxl_mailbox_byte_ro);
+        qtest_add_data_func("/pci/cxl/mailbox/byte_ro/status",
+                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_STS + 4),
+                            cxl_mailbox_byte_ro);
+        qtest_add_data_func("/pci/cxl/mailbox/byte_ro/bg_status",
+                            GUINT_TO_POINTER(A_CXL_DEV_BG_CMD_STS + 2),
+                            cxl_mailbox_byte_ro);
+        qtest_add_data_func("/pci/cxl/mailbox/word_ro/capabilities",
+                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_CAP + 2),
+                            cxl_mailbox_word_ro);
+        qtest_add_data_func("/pci/cxl/mailbox/word_ro/status",
+                            GUINT_TO_POINTER(A_CXL_DEV_MAILBOX_STS + 4),
+                            cxl_mailbox_word_ro);
+        qtest_add_data_func("/pci/cxl/mailbox/word_ro/bg_status",
+                            GUINT_TO_POINTER(A_CXL_DEV_BG_CMD_STS + 2),
+                            cxl_mailbox_word_ro);
         qtest_add_func("/pci/cxl/basic_hostbridge", cxl_basic_hb);
         qtest_add_func("/pci/cxl/basic_pxb", cxl_basic_pxb);
         qtest_add_func("/pci/cxl/pxb_with_window", cxl_pxb_with_window);
