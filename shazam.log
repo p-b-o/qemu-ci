@@ -1,0 +1,32 @@
+Looking up tencent_0DA6A1EFC009E4A403B5752056573F492C06@qq.com
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 6 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH v2 1/5] hw/riscv: Add the SpacemiT K1 SoC
+    + Link: https://lore.kernel.org/qemu-devel/tencent_E459EAAE4082AE53922D4C135FA713E6C907@qq.com
+  [32m✓[0m [PATCH v2 2/5] hw/riscv: Add the SpacemiT MusePi Pro machine
+    + Link: https://lore.kernel.org/qemu-devel/tencent_5681F55DBD243E984EBE6627019386D46B08@qq.com
+  [32m✓[0m [PATCH v2 3/5] tests/qtest: Add tests for the SpacemiT K1 machine
+    + Link: https://lore.kernel.org/qemu-devel/tencent_CD4C6E5FD613E8C93AEA8EC0AF2E2F120B07@qq.com
+  [32m✓[0m [PATCH v2 4/5] tests/functional: Test Linux boot on MusePi Pro
+    + Link: https://lore.kernel.org/qemu-devel/tencent_AE6AF8A29DE84CBA51F3060A75E991A8630A@qq.com
+  [32m✓[0m [PATCH v2 5/5] docs/system/riscv: Document the SpacemiT MusePi Pro board
+    + Link: https://lore.kernel.org/qemu-devel/tencent_884A173EC93A2694AFCE09C2243EB545E006@qq.com
+  ---
+  [32m✓[0m Signed: DKIM/qq.com
+---
+Total patches: 5
+---
+Applying: hw/riscv: Add the SpacemiT K1 SoC
+Patch failed at 0001 hw/riscv: Add the SpacemiT K1 SoC
+error: patch failed: MAINTAINERS:1913
+error: MAINTAINERS: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
