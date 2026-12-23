@@ -56,6 +56,7 @@ config RISCV_VIRT
     select DEVICE_TREE
     select RISCV_NUMA
     select GOLDFISH_RTC
+    select MEM_DEVICE
     select PCI
     select PCI_EXPRESS_GENERIC_BRIDGE
     select PFLASH_CFI01

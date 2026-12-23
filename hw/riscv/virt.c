@@ -19,6 +19,7 @@
  */
 
 #include "qemu/osdep.h"
+#include "qemu/bitops.h"
 #include "qemu/units.h"
 #include "qemu/error-report.h"
 #include "qemu/guest-random.h"
@@ -57,6 +58,7 @@
 #include "hw/pci/pci.h"
 #include "hw/pci-host/gpex.h"
 #include "hw/display/ramfb.h"
+#include "hw/acpi/acpi.h"
 #include "hw/acpi/aml-build.h"
 #include "qapi/qapi-type-infos-common.h"
 #include "hw/virtio/virtio-iommu.h"
@@ -715,6 +717,55 @@ static void virt_machine_done(Notifier *notifier, void *data)
     }
 }
 
+static void virt_get_device_memory_range(RISCVVirtState *s,
+                                         hwaddr *devmem_base,
+                                         ram_addr_t *devmem_size)
+{
+    MachineState *ms = MACHINE(s);
+    ram_addr_t size;
+    hwaddr addr;
+
+    size = ms->maxram_size - ms->ram_size;
+    addr = ROUND_UP(s->memmap[VIRT_DRAM].base + ms->ram_size, GiB);
+
+    /* Allow for up to 1 GiB alignment per memory slot. */
+    size += ms->ram_slots * GiB;
+
+    *devmem_base = addr;
+    *devmem_size = size;
+}
+
+static hwaddr virt_init_device_memory(RISCVVirtState *s, hwaddr mem_limit)
+{
+    MachineState *ms = MACHINE(s);
+    const hwaddr ram_base = s->memmap[VIRT_DRAM].base;
+    hwaddr devmem_base;
+    ram_addr_t devmem_size;
+
+    if (MAX(ms->ram_size, ms->maxram_size) > mem_limit - ram_base) {
+        error_report("maxmem leaves no room for high PCIe MMIO");
+        exit(EXIT_FAILURE);
+    }
+    if (ms->maxram_size <= ms->ram_size) {
+        return ram_base + ms->ram_size;
+    }
+
+    if (ms->ram_slots > ACPI_MAX_RAM_SLOTS) {
+        error_report("Unsupported number of memory slots: %" PRIu64
+                     " (maximum: %d)", ms->ram_slots, ACPI_MAX_RAM_SLOTS);
+        exit(EXIT_FAILURE);
+    }
+
+    virt_get_device_memory_range(s, &devmem_base, &devmem_size);
+    if (devmem_size > mem_limit - devmem_base) {
+        error_report("maxmem and slots leave no room for high PCIe MMIO");
+        exit(EXIT_FAILURE);
+    }
+
+    machine_memory_devices_init(ms, devmem_base, devmem_size);
+    return devmem_base + devmem_size;
+}
+
 static void virt_machine_init(MachineState *machine)
 {
     RISCVVirtState *s = RISCV_VIRT_MACHINE(machine);
@@ -877,11 +928,12 @@ static void virt_machine_init(MachineState *machine)
         virt_high_pcie_memmap.base = VIRT32_HIGH_PCIE_MMIO_BASE;
         virt_high_pcie_memmap.size = VIRT32_HIGH_PCIE_MMIO_SIZE;
     } else {
+        const hwaddr mem_limit = BIT_ULL(56) - VIRT64_HIGH_PCIE_MMIO_SIZE;
+        hwaddr mem_end = virt_init_device_memory(s, mem_limit);
+
         virt_high_pcie_memmap.size = VIRT64_HIGH_PCIE_MMIO_SIZE;
-        virt_high_pcie_memmap.base = s->memmap[VIRT_DRAM].base +
-                                     machine->ram_size;
-        virt_high_pcie_memmap.base =
-            ROUND_UP(virt_high_pcie_memmap.base, virt_high_pcie_memmap.size);
+        virt_high_pcie_memmap.base = ROUND_UP(mem_end,
+                                              VIRT64_HIGH_PCIE_MMIO_SIZE);
     }
 
     /* register system main memory (actual RAM) */
