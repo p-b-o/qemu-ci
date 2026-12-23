@@ -1,0 +1,217 @@
+Looking up 20261222110135.3769238-1-richard.henderson@linaro.org
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 53 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 150 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH v4 1/52] cpu: Define BreakpointFlags type
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-2-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 2/52] exec/breakpoint: Move BP declarations from hw/core/cpu.h
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-3-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 3/52] exec/breakpoint: Merge watchpoint.h
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-4-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 4/52] qemu/typedefs: Declare CPUBreakpoint and CPUWatchpoint globally
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-5-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 5/52] hw/core/cpu: Remove exec/breakpoint.h include
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-6-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 6/52] accel/tcg: Restrict cpu_handle_debug_exception to system mode
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-7-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 7/52] exec/breakpoint: Add CPUBreakpoint.id
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-8-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 8/52] exec/watchpoint: Add CPUWatchpoint.id
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-9-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 9/52] accel/tcg: Pass CPUBreakpoint to debug_check_breakpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-10-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 10/52] target/arm: Split is_wp out of bp_wp_matches
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-11-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 11/52] target/arm: Use bp argument in arm_debug_check_breakpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-12-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 12/52] target/arm: Use wp argument in arm_debug_check_watchpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-13-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 13/52] target/riscv: Use bp argument in riscv_cpu_debug_check_breakpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-14-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 14/52] target/riscv: Use bp argument in riscv_cpu_debug_check_watchpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-15-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 15/52] target/xtensa: Use bp argument in xtensa_debug_check_breakpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-16-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 16/52] cpu: Use interval-tree for CPUBreakpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-17-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 17/52] target/arm: Make check_watchpoint_in_range static
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-18-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 18/52] gdbstub: Report actual watchpoint trigger address
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-19-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 19/52] cpu: Use interval-tree for CPUWatchpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-20-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 20/52] exec/breakpoint: Return the new bp from cpu_breakpoint_insert
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-21-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 21/52] system: Remove cpu_watchpoint_insert error return path
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com> ([32m✓[0m DKIM/ibm.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-22-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 22/52] exec/breakpoint: Return the new wp from cpu_watchpoint_insert
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-23-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 23/52] system: Validate flags in cpu_watchpoint_insert
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com> ([32m✓[0m DKIM/ibm.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-24-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 24/52] cpu-common: Validate flags in cpu_breakpoint_insert
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com> ([32m✓[0m DKIM/ibm.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-25-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 25/52] exec/breakpoint: Add CPUWatchpoint.hitlast
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com> ([32m✓[0m DKIM/ibm.com)
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-26-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 26/52] exec/breakpoint: Merge CPUBreakpoint and CPUWatchpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-27-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 27/52] accel/tcg: Pass watchpoint hit to debug_excp_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-28-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 28/52] accel/tcg: Pass breakpoint hit to debug_excp_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-29-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 29/52] target/arm: Use CPUBreakpoint arg in arm_debug_excp_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-30-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 30/52] target/i386: Improve debug_check_{break,watch}point
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-31-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 31/52] target/i386: Use CPUBreakpoint arg in breakpoint_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-32-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 32/52] target/ppc: Use CPUBreakpoint arg in breakpoint_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-33-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 33/52] target/ppc: Simplify ppc_cpu_debug_check_breakpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-34-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 34/52] target/ppc: Simplify ppc_cpu_debug_check_watchpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-35-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 35/52] target/s390x: Use CPUBreakpoint arg in breakpoint_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-36-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 36/52] target/riscv: Move debug_mode check to trigger_common_match
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-37-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 37/52] target/riscv: Simplify riscv_cpu_debug_excp_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-38-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 38/52] target/riscv: Set badaddr in riscv_cpu_debug_excp_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-39-richard.henderson@linaro.org
+  [31m✗[0m [PATCH v4 39/52] target/riscv: Merge riscv_cpu_debug_check_{break, watch}point
+    [31m✗[0m BADSIG: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-40-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 40/52] target/xtensa: Restrict xtensa_breakpoint_handler to system mode
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-41-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 41/52] target/xtensa: Rename xtensa_breakpoint_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-42-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 42/52] target/xtensa: Implement debug_check_watchpoint
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-43-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 43/52] target/xtensa: Simplify xtensa_cpu_debug_excp_handler
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-44-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 44/52] accel/tcg: Merge CPUState.{break,watch}point_hit
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-45-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 45/52] target/arm: Simplify v6 watchpoints
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-46-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 46/52] accel/tcg: Remove TCGCPUOps.adjust_watchpoint_address
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-47-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 47/52] accel/tcg: Move ALL_MMUIDX_BITS to hw/core/cpu.h
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-48-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 48/52] accel/tcg: Drop stale assert for vaddr
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-49-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 49/52] accel/tcg: Use start/last in tlb_flush_range_locked
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-50-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 50/52] accel/tcg: Change tlb_flush_range_* to use start/last
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-51-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 51/52] system: Use tlb_flush_range_by_mmuidx in cpu_watchpoint_insert
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-52-richard.henderson@linaro.org
+  [32m✓[0m [PATCH v4 52/52] accel/tcg: Change cpu_watchpoint_insert to use start/last
+    [32m✓[0m Signed: DKIM/linaro.org
+    + Link: https://lore.kernel.org/qemu-devel/20261222110135.3769238-53-richard.henderson@linaro.org
+---
+Total patches: 52
+---
+Applying: cpu: Define BreakpointFlags type
+Applying: exec/breakpoint: Move BP declarations from hw/core/cpu.h
+Applying: exec/breakpoint: Merge watchpoint.h
+Applying: qemu/typedefs: Declare CPUBreakpoint and CPUWatchpoint globally
+Applying: hw/core/cpu: Remove exec/breakpoint.h include
+Applying: accel/tcg: Restrict cpu_handle_debug_exception to system mode
+Applying: exec/breakpoint: Add CPUBreakpoint.id
+Applying: exec/watchpoint: Add CPUWatchpoint.id
+Applying: accel/tcg: Pass CPUBreakpoint to debug_check_breakpoint
+Applying: target/arm: Split is_wp out of bp_wp_matches
+Applying: target/arm: Use bp argument in arm_debug_check_breakpoint
+Applying: target/arm: Use wp argument in arm_debug_check_watchpoint
+Applying: target/riscv: Use bp argument in riscv_cpu_debug_check_breakpoint
+Applying: target/riscv: Use bp argument in riscv_cpu_debug_check_watchpoint
+Applying: target/xtensa: Use bp argument in xtensa_debug_check_breakpoint
+Applying: cpu: Use interval-tree for CPUBreakpoint
+Applying: target/arm: Make check_watchpoint_in_range static
+Applying: gdbstub: Report actual watchpoint trigger address
+Applying: cpu: Use interval-tree for CPUWatchpoint
+Applying: exec/breakpoint: Return the new bp from cpu_breakpoint_insert
+Applying: system: Remove cpu_watchpoint_insert error return path
+Applying: exec/breakpoint: Return the new wp from cpu_watchpoint_insert
+Applying: system: Validate flags in cpu_watchpoint_insert
+Applying: cpu-common: Validate flags in cpu_breakpoint_insert
+Applying: exec/breakpoint: Add CPUWatchpoint.hitlast
+Applying: exec/breakpoint: Merge CPUBreakpoint and CPUWatchpoint
+Applying: accel/tcg: Pass watchpoint hit to debug_excp_handler
+Applying: accel/tcg: Pass breakpoint hit to debug_excp_handler
+Applying: target/arm: Use CPUBreakpoint arg in arm_debug_excp_handler
+Applying: target/i386: Improve debug_check_{break,watch}point
+Applying: target/i386: Use CPUBreakpoint arg in breakpoint_handler
+Applying: target/ppc: Use CPUBreakpoint arg in breakpoint_handler
+Applying: target/ppc: Simplify ppc_cpu_debug_check_breakpoint
+Applying: target/ppc: Simplify ppc_cpu_debug_check_watchpoint
+Applying: target/s390x: Use CPUBreakpoint arg in breakpoint_handler
+Applying: target/riscv: Move debug_mode check to trigger_common_match
+Applying: target/riscv: Simplify riscv_cpu_debug_excp_handler
+Applying: target/riscv: Set badaddr in riscv_cpu_debug_excp_handler
+Patch failed at 0038 target/riscv: Set badaddr in riscv_cpu_debug_excp_handler
+error: patch failed: target/riscv/tcg/cpu_helper.c:2264
+error: target/riscv/tcg/cpu_helper.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
