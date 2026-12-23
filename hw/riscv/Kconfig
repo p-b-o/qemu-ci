@@ -69,6 +69,7 @@ config RISCV_VIRT
     select SIFIVE_TEST
     select SMBIOS
     select VIRTIO_MMIO
+    select VIRTIO_PMEM_SUPPORTED if RISCV64
     select FW_CFG_DMA
     select PLATFORM_BUS
     select ACPI
