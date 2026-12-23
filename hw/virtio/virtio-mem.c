@@ -185,6 +185,7 @@ static uint64_t virtio_mem_usable_extent_size(void)
     case SYS_EMU_TARGET_I386:
     case SYS_EMU_TARGET_X86_64:
     case SYS_EMU_TARGET_S390X:
+    case SYS_EMU_TARGET_RISCV64:
         return 2 * 128 * MiB;
     case SYS_EMU_TARGET_AARCH64:
     case SYS_EMU_TARGET_ARM:
