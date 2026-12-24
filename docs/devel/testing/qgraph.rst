@@ -107,14 +107,19 @@ There are three types of command line arguments:
 - ``after node``   : added as additional argument to the node name.
   This argument is added optionally when creating edges,
   by setting the parameter ``after_cmd_line`` and
-  ``extra_edge_opts`` in ``QOSGraphEdgeOptions``.
+  ``extra_device_opts`` in ``QOSGraphEdgeOptions``.
   The framework automatically adds
-  a comma before ``extra_edge_opts``,
+  a comma before ``extra_device_opts``,
   because it is going to add attributes
   after the destination node pointed by
   the edge containing these options, and automatically
   adds a space before ``after_cmd_line``, because it
-  adds an additional device, not an attribute.
+  adds an additional device, not an attribute. As a special
+  case, if ``extra_device_opts`` starts with a '{', then this
+  means that the parameters are to be passed in qobject style
+  as it is done in QMP, and not as regular QEMU options, and the
+  framework will add as the "driver" argument the node's name or
+  QEMU name, as necessary.
 - ``before node``  : added as additional argument to the node name.
   This argument is added optionally when creating edges,
   by setting the parameter ``before_cmd_line`` in

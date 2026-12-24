@@ -56,7 +56,10 @@ typedef void *(*QOSBeforeTest) (GString *cmd_line, void *arg);
  *                     edge, used to add additional attributes
  *                     *after* the node command line, the
  *                     framework automatically prepends ","
- *                     to this argument.
+ *                     to this argument. If this string begins
+ *                     with a '{', then the options are a qobject,
+ *                     and the "driver" argument is automatically
+ *                     added.
  * @before_cmd_line: optional additional command line for dest
  *                   edge, used to add additional attributes
  *                   *before* the node command line, usually
