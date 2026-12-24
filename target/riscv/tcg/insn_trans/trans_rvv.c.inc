@@ -3973,6 +3973,7 @@ static bool vcompress_vm_check(DisasContext *s, arg_r *a)
            require_align(a->rs2, s->lmul) &&
            (a->rd != a->rs2) &&
            !is_overlapped(a->rd, 1 << MAX(s->lmul, 0), a->rs1, 1) &&
+           !is_overlapped(a->rs2, 1 << MAX(s->lmul, 0), a->rs1, 1) &&
            s->vstart_eq_zero;
 }
 
