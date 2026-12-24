@@ -261,8 +261,15 @@ static void walk_path(QOSGraphNode *orig_path, int len)
 
         /* append node command line + previous edge command line */
         if (path->command_line && etype == QEDGE_CONSUMED_BY) {
-            g_string_append(cmd_line, path->command_line);
-            g_string_append(cmd_line, after_device_str->str);
+            if (after_device_str->str[0] == '{') {
+                g_string_append_printf(cmd_line,
+                                       "-device '{\"driver\": \"%s\", %s'",
+                                       path->qemu_name ?: path->name,
+                                       after_device_str->str + 1);
+            } else {
+                g_string_append(cmd_line, path->command_line);
+                g_string_append(cmd_line, after_device_str->str);
+            }
             g_string_truncate(after_device_str, 0);
         }
 

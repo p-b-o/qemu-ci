@@ -33,7 +33,9 @@ struct QOSGraphEdge {
     void *arg;                /* just for QEDGE_CONTAINS
                                * and QEDGE_CONSUMED_BY */
     char *extra_device_opts;  /* added to -device option, "," is
-                               * automatically added
+                               * automatically added. If it starts
+                               * with '{', it is a qobject, and the
+                               * "driver" argument is added automatically.
                                */
     char *before_cmd_line;    /* added before node cmd_line */
     char *after_cmd_line;     /* added after -device options */
@@ -97,10 +99,17 @@ static void add_edge(const char *source, const char *dest,
 
     edge->before_cmd_line =
         opts->before_cmd_line ? g_strconcat(" ", opts->before_cmd_line, NULL) : NULL;
-    edge->extra_device_opts =
-        opts->extra_device_opts ? g_strconcat(",", opts->extra_device_opts, NULL) : NULL;
     edge->after_cmd_line =
         opts->after_cmd_line ? g_strconcat(" ", opts->after_cmd_line, NULL) : NULL;
+
+    if (opts->extra_device_opts) {
+        if (opts->extra_device_opts[0] == '{') {
+            edge->extra_device_opts = g_strdup(opts->extra_device_opts);
+        } else {
+            edge->extra_device_opts = g_strconcat(",", opts->extra_device_opts,
+                                                  NULL);
+        }
+    }
 
     QSLIST_INSERT_HEAD(list, edge, edge_list);
 }
