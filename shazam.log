@@ -1,0 +1,32 @@
+Looking up 20261228091028.2732953-1-maobibo@loongson.cn
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 7 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 7 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [PATCH v2 1/6] target/loongarch: Use local variable for exception index
+    + Link: https://lore.kernel.org/qemu-devel/20261228091028.2732953-2-maobibo@loongson.cn
+  [PATCH v2 2/6] target/loongarch: Use fallthrough for TLBRET_NOMATCH and TLBRET_INVALID
+    + Link: https://lore.kernel.org/qemu-devel/20261228091028.2732953-3-maobibo@loongson.cn
+  [PATCH v2 3/6] target/loongarch: Use common do_raise_exception() in raise_mmu_exception()
+    + Link: https://lore.kernel.org/qemu-devel/20261228091028.2732953-4-maobibo@loongson.cn
+  [PATCH v2 4/6] target/loongarch: Add exception structure to CPULoongArchState
+    + Link: https://lore.kernel.org/qemu-devel/20261228091028.2732953-5-maobibo@loongson.cn
+  [PATCH v2 5/6] target/loongarch: Use raise_exception_full() in raise_mmu_exception()
+    + Link: https://lore.kernel.org/qemu-devel/20261228091028.2732953-6-maobibo@loongson.cn
+  [PATCH v2 6/6] target/loongarch: Set exception.badv for memory access
+    + Link: https://lore.kernel.org/qemu-devel/20261228091028.2732953-7-maobibo@loongson.cn
+---
+Total patches: 6
+---
+Applying: target/loongarch: Use local variable for exception index
+Patch failed at 0001 target/loongarch: Use local variable for exception index
+error: patch failed: target/loongarch/tcg/tlb_helper.c:107
+error: target/loongarch/tcg/tlb_helper.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
