@@ -308,7 +308,8 @@ static void pci_sabre_set_irq(void *opaque, int irq_num, int level)
     if (irq_num < 32) {
         if (level) {
             s->pci_irq_in |= 1ULL << irq_num;
-            if (s->pci_irq_map[irq_num >> 2] & PBM_PCI_IMR_ENABLED) {
+            if ((s->irq_request == NO_IRQ_REQUEST)
+                && (s->pci_irq_map[irq_num >> 2] & PBM_PCI_IMR_ENABLED)) {
                 sabre_set_request(s, irq_num);
             }
         } else {
