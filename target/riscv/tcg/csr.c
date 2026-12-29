@@ -3789,7 +3789,7 @@ static RISCVException write_henvcfgh(CPURISCVState *env, int csrno,
     }
 
     if (stce_changed) {
-        riscv_timer_stce_changed(env, false, !!(val & HENVCFG_STCE));
+        riscv_timer_stce_changed(env, false, !!(valh & HENVCFG_STCE));
     }
 
     return RISCV_EXCP_NONE;
