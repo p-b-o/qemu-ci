@@ -23,6 +23,11 @@ tests += {
 }
 
 tests += {
+  'test-henvcfgh-stce.S': {
+    'cflags': cflags,
+    'qemu_args': ['-cpu', 'max', qemu_args],
+  },
+
   'test-mstatush-mpelp.S': {
     'cflags': cflags,
     'qemu_args': ['-cpu', 'max', qemu_args],
