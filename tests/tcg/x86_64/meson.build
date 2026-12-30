@@ -56,6 +56,7 @@ tests += {
 
 tests += {
   'adox.c': {'cflags': ['-O2']},
+  'atomic-fault-flags.c': {'cflags': ['-pthread']},
   'cmpxchg.c': {},
   'cross-modifying-code.c': {
     'cflags': ['-pthread', '-Wl,--no-warn-rwx-segments']

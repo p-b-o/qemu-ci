@@ -554,6 +554,8 @@ void cpu_exec_step_atomic(CPUState *cpu)
     TranslationBlock *tb;
     int tb_exit;
 
+    cpu_exec_enter(cpu);
+
     if (sigsetjmp(cpu->jmp_env, 0) == 0) {
         start_exclusive();
         g_assert(cpu == current_cpu);
@@ -583,14 +585,14 @@ void cpu_exec_step_atomic(CPUState *cpu)
             mmap_unlock();
         }
 
-        cpu_exec_enter(cpu);
         /* execute the generated code */
         trace_exec_tb(tb, s.pc);
         cpu_tb_exec(cpu, tb, &tb_exit);
-        cpu_exec_exit(cpu);
     } else {
         cpu_exec_longjmp_cleanup(cpu);
     }
+
+    cpu_exec_exit(cpu);
 
     /*
      * As we start the exclusive region before codegen we must still
