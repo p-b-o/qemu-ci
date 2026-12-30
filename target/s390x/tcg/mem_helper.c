@@ -1802,7 +1802,7 @@ static uint32_t do_csst(CPUS390XState *env, uint32_t r3, uint64_t a1,
     }
 
     /* Sanity check the alignments.  */
-    if (extract32(a1, 0, fc + 2) || extract32(a2, 0, sc)) {
+    if (extract32(a1, 0, fc + 2) || (a2 & ((1 << sc) - 1))) {
         goto spec_exception;
     }
 
