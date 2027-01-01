@@ -187,7 +187,7 @@ hwaddr riscv_load_firmware(MachineState *machine,
 
     firmware_size = load_elf_ram_sym(firmware_filename, NULL, NULL, NULL,
                                      &firmware_entry, NULL, &firmware_end,
-                                     NULL, 0, EM_RISCV, 1, 0, NULL, false,
+                                     NULL, 0, EM_RISCV, 1, 0, NULL, true,
                                      sym_cb);
     if (firmware_size > 0) {
         *firmware_load_addr = firmware_entry;
