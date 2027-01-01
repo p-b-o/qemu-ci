@@ -1,0 +1,28 @@
+Looking up 20270101180401.208006-2-deller@kernel.org
+Checking for newer revisions
+Grabbing search results from lore.kernel.org
+Analyzing 2 messages in the thread
+Looking for additional code-review trailers on lore.kernel.org
+Analyzing 0 code-review messages
+Checking attestation on all messages, may take a moment...
+---
+  [32m✓[0m [PATCH 1/2] linux-user: Fix shmctl() on sparc
+    + Link: https://lore.kernel.org/qemu-devel/20270101180401.208006-2-deller@kernel.org
+  [32m✓[0m [PATCH 2/2] linux-user: Fix semctl() on hppa and sparc
+    + Link: https://lore.kernel.org/qemu-devel/20270101180401.208006-3-deller@kernel.org
+  ---
+  [32m✓[0m Signed: DKIM/kernel.org
+---
+Total patches: 2
+---
+Applying: linux-user: Fix shmctl() on sparc
+Applying: linux-user: Fix semctl() on hppa and sparc
+Patch failed at 0002 linux-user: Fix semctl() on hppa and sparc
+error: patch failed: linux-user/syscall.c:3902
+error: linux-user/syscall.c: patch does not apply
+error: tests/tcg/multiarch/linux/linux-sem-time.c: does not exist in index
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
