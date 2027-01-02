@@ -1935,6 +1935,13 @@ F: docs/system/riscv/riscv-server-ref.rst
 F: hw/riscv/server_platform_ref.c
 F: tests/functional/riscv64/test_server_ref.py
 
+SpacemiT K1 machines
+M: Chunyao Li <2799485837@qq.com>
+L: qemu-riscv@nongnu.org
+S: Maintained
+F: hw/riscv/spacemit-k1.c
+F: include/hw/riscv/spacemit-k1.h
+
 RX Machines
 -----------
 rx-gdbsim
