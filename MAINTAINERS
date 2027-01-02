@@ -1939,6 +1939,7 @@ SpacemiT K1 machines
 M: Chunyao Li <2799485837@qq.com>
 L: qemu-riscv@nongnu.org
 S: Maintained
+F: docs/system/riscv/spacemit-k1.rst
 F: hw/riscv/musepi.c
 F: hw/riscv/spacemit-k1-machine.c
 F: hw/riscv/spacemit-k1.c
